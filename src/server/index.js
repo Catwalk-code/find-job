@@ -37,8 +37,7 @@ app.get('/health', async (_req, res) => {
 
 app.use('/auth', authRouter);
 app.use('/user', userRouter);
-app.use('/vacancy', vacancyRouter);
-// Алиасы «старых» путей json-server, на которые ориентируется фронтенд
+// Алиасы старых путей json-server, на которые ориентируется фронтенд
 app.use('/vacancies', vacancyRouter);
 app.use('/resume', resumeRouter);
 app.use('/resumes', resumeRouter);
@@ -47,7 +46,7 @@ app.use('/applications', applicationRouter);
 app.use('/company', companyRouter);
 app.use('/review', reviewRouter);
 app.use('/reviews', reviewRouter);
-// /users — публичный список компаний-работодателей (для сайдбаров и формы отзыва)
+// /users - публичный список компаний-работодателей (для сайдбаров и формы отзыва)
 app.get('/users', (_req, res, next) => {
   req.url = '/companies';
   next();
