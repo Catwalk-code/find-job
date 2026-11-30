@@ -18,4 +18,10 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+  files: ['src/server/**/*.js', 'email-service/**/*.js'],
+  languageOptions: {
+    globals: globals.node,
+  },
+},
 ])
