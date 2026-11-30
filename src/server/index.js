@@ -48,7 +48,7 @@ app.use('/review', reviewRouter);
 app.use('/reviews', reviewRouter);
 // /users - публичный список компаний-работодателей (для сайдбаров и формы отзыва)
 app.get('/users', (_req, res, next) => {
-  req.url = '/companies';
+  _req.url = '/companies';
   next();
 }, userRouter);
 app.use('/users', userRouter);
