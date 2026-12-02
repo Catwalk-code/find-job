@@ -3,7 +3,9 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../common/decorators';
 import { JwtAuthGuard, Roles, RolesGuard, AuthUser } from '../common/auth';
 import { UserService } from './user.service';
-import { CreateUserDto, UpdateUserDto, ApplicantProfileDto } from '../common/dto';
+import { ApplicantProfileDto } from './dto/applicant-profile.dto';
+import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @ApiTags('user')
 @Controller('user')
