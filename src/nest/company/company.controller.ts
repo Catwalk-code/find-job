@@ -3,7 +3,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthUser, JwtAuthGuard, Roles, RolesGuard } from '../common/auth';
 import { CurrentUser } from '../common/decorators';
 import { CompanyService } from './company.service';
-import { UpdateCompanyDto } from '../common/dto';
+import { UpdateCompanyDto } from './dto/update-company.dto';
 
 @ApiTags('company')
 @Controller('company')
