@@ -3,7 +3,8 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthUser, JwtAuthGuard, Roles, RolesGuard } from '../common/auth';
 import { CurrentUser } from '../common/decorators';
 import { ResumeService } from './resume.service';
-import { CreateResumeDto, UpdateResumeDto } from '../common/dto';
+import { CreateResumeDto } from './dto/create-resume.dto';
+import { UpdateResumeDto } from './dto/update-resume.dto';
 
 @ApiTags('resume')
 @Controller(['resume', 'resumes'])

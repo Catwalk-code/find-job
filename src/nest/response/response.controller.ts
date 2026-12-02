@@ -3,7 +3,8 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthUser, JwtAuthGuard, Roles, RolesGuard } from '../common/auth';
 import { CurrentUser } from '../common/decorators';
 import { ResponseService } from './response.service';
-import { CreateResponseDto, UpdateResponseDto } from '../common/dto';
+import { CreateResponseDto } from './dto/create-response.dto';
+import { UpdateResponseDto } from './dto/update-response.dto';
 
 @ApiTags('response')
 @Controller(['response', 'applications'])
