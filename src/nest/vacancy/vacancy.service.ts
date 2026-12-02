@@ -8,7 +8,8 @@ export class VacancyService {
 
   private format(v: any) {
     const from = Number(v.salaryFrom) || 0;
-    return { ...v, salary: from > 0 ? from : null, companyId: v.company?.userId ?? v.companyId ?? null, companyName: v.company?.name };
+    const to = Number(v.salaryTo) || 0;
+    return { ...v, salaryFrom: from > 0 ? from : null, salaryTo: to > 0 ? to : null, salary: from > 0 ? from : null, companyId: v.company?.userId ?? v.companyId ?? null, companyName: v.company?.name };
   }
 
   async list() { return (await this.repo.findActive()).map((v: any) => this.format(v)); }
