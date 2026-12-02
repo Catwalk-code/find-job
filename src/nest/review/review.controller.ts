@@ -3,7 +3,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthUser, JwtAuthGuard, Roles, RolesGuard } from '../common/auth';
 import { CurrentUser } from '../common/decorators';
 import { ReviewService } from './review.service';
-import { CreateReviewDto } from '../common/dto';
+import { CreateReviewDto } from './dto/create-review.dto';
 
 @ApiTags('review')
 @Controller(['review', 'reviews'])
