@@ -12,6 +12,8 @@ function toFrontendVacancy(v) {
   const salaryTo = Number(v.salaryTo) || 0;
   return {
     ...v,
+    salaryFrom: salaryFrom > 0 ? salaryFrom : null,
+    salaryTo: salaryTo > 0 ? salaryTo : null,
     salary: salaryFrom > 0 ? salaryFrom : null,
     companyId: v.company?.userId ?? v.companyId ?? null,
     companyName: v.company?.name,

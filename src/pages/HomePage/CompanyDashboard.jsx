@@ -1,4 +1,4 @@
-import CurrencySymbol from "../../components/CurrencySymbol/CurrencySymbol";
+import VacancySalary from '../../components/VacancySalary/VacancySalary'
 
 export function CompanyDashboard({
   userId,
@@ -114,13 +114,7 @@ export function CompanyDashboard({
                 <span className="material-symbols-outlined">location_on</span>
                 {vacancy.location}
                 <span className="material-symbols-outlined">payments</span>
-                {vacancy.salary ? (
-                <>
-                  {vacancy.salary} <CurrencySymbol />
-                </>
-                ) : (
-                  'з/п не указана'
-                )}
+                <VacancySalary vacancy={vacancy} />
                 </div>
             </div>
             <div className="list-item-actions">

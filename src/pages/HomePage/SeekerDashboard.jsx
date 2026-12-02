@@ -1,5 +1,5 @@
 import { Rate } from 'antd'
-import CurrencySymbol from "../../components/CurrencySymbol/CurrencySymbol";
+import VacancySalary from '../../components/VacancySalary/VacancySalary'
 
 //компонент действий с отзывом (редактирование/удаление)
 function ReviewActions({ review, onEdit, onDelete }) {
@@ -99,13 +99,7 @@ function VacancyCard({ vacancy, company, onApply }) {
       
       <div className="hp-vacancy-card-salary-col">
         <span className="hp-vacancy-salary-badge">
-          {vacancy.salary ? (
-            <>
-              {vacancy.salary} <CurrencySymbol />
-            </>
-          ) : (
-            'з/п не указана'
-          )}
+          <VacancySalary vacancy={vacancy} />
         </span>
       </div>
       
