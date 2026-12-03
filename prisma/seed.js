@@ -211,7 +211,7 @@ async function main() {
       companyId: techCorp.id,
       seekerId: ivanov.id,
       rating: 5,
-      comment: 'Отличная компания: честное руководство, белая зарплата.',
+      comment: 'Отличная компания: честное руководство, хорошая зарплата.',
     },
   });
   await prisma.review.create({
