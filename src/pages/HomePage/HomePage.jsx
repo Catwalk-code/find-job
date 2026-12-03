@@ -127,7 +127,7 @@ function HomePage() {
       method: 'POST',
       body: JSON.stringify({ name: user?.name || '' })
     })
-    await fetchWithAuth('/resumes', { method: 'POST', body: JSON.stringify(payload) })
+    await fetchWithAuth('/resume', { method: 'POST', body: JSON.stringify(payload) })
   }
 
   const loadData = useCallback(async () => {
@@ -137,11 +137,11 @@ function HomePage() {
     //загружаем каждый ресурс отдельно, чтобы ошибка одного не блокировала другие
     const [vacanciesRes, resumesRes, appsRes, reviewsRes, usersRes] = await Promise.all([
       fetch(`${API_URL}/vacancies`).catch(() => null),
-      fetch(`${API_URL}/resumes`).catch(() => null),
+      fetch(`${API_URL}/resume`).catch(() => null),
       fetch(`${API_URL}/applications`, {
         headers: token ? { Authorization: 'Bearer ' + token } : {}
       }).catch(() => null),
-      fetch(`${API_URL}/reviews`).catch(() => null),
+      fetch(`${API_URL}/review`).catch(() => null),
       fetch(`${API_URL}/users`).catch(() => null)
     ])
 
@@ -259,7 +259,7 @@ const handleSaveResume = async (event) => {
     }
     
     if (ownResume) {
-      await fetchWithAuth(`/resumes/${ownResume.id}`, {
+      await fetchWithAuth(`/resume/${ownResume.id}`, {
         method: 'PUT',
         body: JSON.stringify({
           ...payload,
@@ -387,7 +387,7 @@ const handleSaveResume = async (event) => {
     
     try {
       const postReview = () =>
-        fetchWithAuth('/reviews', {
+        fetchWithAuth('/review', {
           method: 'POST',
           body: JSON.stringify({
             companyId: Number(reviewForm.companyId),
@@ -505,7 +505,7 @@ const handleSaveResume = async (event) => {
       }
       
       //теперь удаляем само резюме
-      const response = await fetch(`${API_URL}/resumes/${ownResume.id}`, {
+      const response = await fetch(`${API_URL}/resume/${ownResume.id}`, {
         method: 'DELETE',
         headers: { 
           'Authorization': 'Bearer ' + token,
@@ -530,7 +530,7 @@ const handleSaveResume = async (event) => {
   const handleDeleteReview = (reviewId) => {
   confirmAction('Удалить отзыв?', async () => {
     try {
-      const response = await fetch(`${API_URL}/reviews/${reviewId}`, {
+      const response = await fetch(`${API_URL}/review/${reviewId}`, {
         method: 'DELETE',
         headers: { 
           'Authorization': 'Bearer ' + token,
@@ -577,7 +577,7 @@ const handleSaveResume = async (event) => {
   if (!originalReview) return
 
   try {
-    await fetchWithAuth(`/reviews/${reviewId}`, {
+    await fetchWithAuth(`/review/${reviewId}`, {
       method: 'PUT',
       body: JSON.stringify({
         ...originalReview,

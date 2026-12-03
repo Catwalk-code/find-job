@@ -7,7 +7,7 @@ import { CreateResponseDto } from './dto/create-response.dto';
 import { UpdateResponseDto } from './dto/update-response.dto';
 
 @ApiTags('response')
-@Controller(['response', 'applications'])
+@Controller('applications')
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
 export class ResponseController {
@@ -30,6 +30,41 @@ export class ResponseController {
   list(@CurrentUser() user: AuthUser) { return this.service.list(user); }
   @Put(':id')
   update(@Param('id') id: string, @Body() body: UpdateResponseDto, @CurrentUser() user: AuthUser) { return this.service.update(Number(id), body, user); }
+  @Delete(':id')
+  @UseGuards(RolesGuard)
+  @Roles('admin')
+  delete(@Param('id') id: string) { return this.service.delete(Number(id)); }
+}
+
+@ApiTags('response')
+@Controller('response')
+@UseGuards(JwtAuthGuard)
+@ApiBearerAuth()
+export class VacancyResponseController {
+  constructor(private service: ResponseService) {}
+
+  @Post()
+  @UseGuards(RolesGuard)
+  @Roles('applicant')
+  create(@Body() body: CreateResponseDto, @CurrentUser() user: AuthUser) {
+    return this.service.create(body, user);
+  }
+
+  @Get('my')
+  @UseGuards(RolesGuard)
+  @Roles('applicant')
+  my(@CurrentUser() user: AuthUser) { return this.service.my(user); }
+
+  @Get()
+  @UseGuards(RolesGuard)
+  @Roles('company', 'admin')
+  list(@CurrentUser() user: AuthUser) { return this.service.listResponses(user); }
+
+  @Put(':id')
+  update(@Param('id') id: string, @Body() body: UpdateResponseDto, @CurrentUser() user: AuthUser) {
+    return this.service.update(Number(id), body, user);
+  }
+
   @Delete(':id')
   @UseGuards(RolesGuard)
   @Roles('admin')
