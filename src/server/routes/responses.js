@@ -1,4 +1,3 @@
-// Отклики на вакансии: /response/*
 import { Router } from 'express';
 import { prisma } from '../db.js';
 import { authenticate, authorize } from '../middleware/auth.js';
@@ -6,8 +5,6 @@ import { authenticate, authorize } from '../middleware/auth.js';
 const router = Router();
 router.use(authenticate);
 
-// POST /response/ — отклик на вакансию (applicant)
-// body: { vacancyId, resumeId, coverLetter? }
 router.post('/', authorize('applicant'), async (req, res) => {
   const applicant = await prisma.applicant.findUnique({ where: { userId: req.user.id } });
   if (!applicant) return res.status(404).json({ error: 'Профиль соискателя не найден' });
@@ -37,7 +34,6 @@ router.post('/', authorize('applicant'), async (req, res) => {
   }
 });
 
-// GET /response/my/ — мои отклики (applicant)
 router.get('/my', authorize('applicant'), async (req, res) => {
   const applicant = await prisma.applicant.findUnique({ where: { userId: req.user.id } });
   if (!applicant) return res.status(404).json({ error: 'Профиль соискателя не найден' });
@@ -49,7 +45,6 @@ router.get('/my', authorize('applicant'), async (req, res) => {
   res.json(responses);
 });
 
-// GET /response/ — отклики на вакансии компании-работодателя (company, admin)
 router.get('/', authorize('company', 'admin'), async (req, res) => {
   const where =
     req.user.role === 'company'
@@ -67,7 +62,6 @@ router.get('/', authorize('company', 'admin'), async (req, res) => {
   res.json(responses);
 });
 
-// PUT /response/:id — смена статуса отклика (company-владелец вакансии или applicant-автор)
 router.put('/:id', async (req, res) => {
   const id = Number(req.params.id);
   const response = await prisma.response.findUnique({
@@ -102,7 +96,6 @@ router.put('/:id', async (req, res) => {
   res.json(updated);
 });
 
-// DELETE /response/:id — удаление отклика (admin)
 router.delete('/:id', authorize('admin'), async (req, res) => {
   try {
     await prisma.response.delete({ where: { id: Number(req.params.id) } });

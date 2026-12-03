@@ -1,4 +1,3 @@
-// Маршруты аутентификации: /auth/register, /auth/login
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -7,22 +6,17 @@ import { JWT_SECRET } from '../middleware/auth.js';
 
 const router = Router();
 
-// POST /auth/register — регистрация (публичный)
-// body: { email, password, role, name?, firstName?, lastName?, phone?, companyName? }
-// Фронтенд отправляет role: 'seeker' | 'company' и одно поле name;
-// поддерживаем и «старые» значения ('applicant'), и раздельные firstName/lastName.
 router.post('/register', async (req, res) => {
   try {
     const { email, password, name, firstName, lastName, phone, companyName } = req.body || {};
     const rawRole = req.body?.role;
-    const role = rawRole === 'seeker' ? 'applicant' : rawRole; // seeker → applicant
+    const role = rawRole === 'seeker' ? 'applicant' : rawRole;
     if (!email || !password || !['applicant', 'company'].includes(role)) {
       return res.status(400).json({ error: 'Некорректные данные регистрации' });
     }
     const exists = await prisma.user.findUnique({ where: { email } });
     if (exists) return res.status(409).json({ error: 'Email уже занят' });
 
-    // Разбиваем ФИО соискателя на имя/фамилию для профиля Applicant
     const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
     const fName = firstName || parts[0] || '';
     const lName = lastName || parts.slice(1).join(' ') || '';
@@ -57,8 +51,6 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// POST /auth/login — вход (публичный)
-// body: { email, password }
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body || {};

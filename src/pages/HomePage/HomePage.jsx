@@ -10,7 +10,6 @@ import { SeekerDashboard } from './SeekerDashboard'
 
 const API_URL = 'http://localhost:4000'
 
-//компонент для отображения состояний загрузки и ошибок
 function MessageState({ children }) {
   return <div className="dashboard-state">{children}</div>
 }
@@ -24,11 +23,8 @@ function ErrorState({ error, onRetry }) {
   )
 }
 
-//главный компонент страницы
 function HomePage() {
   const { user, token } = useAuthStore()
-  // БД использует роль 'applicant', фронтенд исторически — 'seeker'; приводим к одному значению,
-  // иначе соискатель не попадает ни в SeekerDashboard, ни в CompanyDashboard (виден только сайдбар).
   const rawRole = user?.role || 'applicant'
   const role = rawRole === 'company' ? 'company' : 'applicant'
   const userId = user?.id ?? null
@@ -134,7 +130,6 @@ function HomePage() {
   setLoading(true)
   setError('')
   try {
-    //загружаем каждый ресурс отдельно, чтобы ошибка одного не блокировала другие
     const [vacanciesRes, resumesRes, appsRes, reviewsRes, usersRes] = await Promise.all([
       fetch(`${API_URL}/vacancies`).catch(() => null),
       fetch(`${API_URL}/resume`).catch(() => null),
@@ -145,7 +140,6 @@ function HomePage() {
       fetch(`${API_URL}/users`).catch(() => null)
     ])
 
-    //парсим только успешные ответы
     const [vacanciesData, resumesData, appsData, reviewsData, usersData] = await Promise.all([
       vacanciesRes?.ok ? vacanciesRes.json() : Promise.resolve([]),
       resumesRes?.ok ? resumesRes.json() : Promise.resolve([]),
@@ -190,7 +184,6 @@ function HomePage() {
   const handleCreateVacancy = async (event) => {
   event.preventDefault()
   
-  //валидация зарплаты
   if (vacancyForm.salary !== '') {
   const salary = Number(vacancyForm.salary)
   if (isNaN(salary) || salary <= 0) {
@@ -201,7 +194,6 @@ function HomePage() {
   
   try {
     if (editingVacancyId) {
-      //режим редактирования
       await fetchWithAuth(`/vacancies/${editingVacancyId}`, {
         method: 'PUT',
         body: JSON.stringify({
@@ -213,7 +205,6 @@ function HomePage() {
       setEditingVacancyId(null)
       toast.success('Вакансия обновлена')
     } else {
-      //режим создания
       await fetchWithAuth('/vacancies', {
         method: 'POST',
         body: JSON.stringify({
@@ -231,7 +222,6 @@ function HomePage() {
   }
 }
 
-//начать редактирование вакансии
 const startEditVacancy = (vacancy) => {
   setEditingVacancyId(vacancy.id)
   setVacancyForm({
@@ -240,11 +230,9 @@ const startEditVacancy = (vacancy) => {
     salary: vacancy.salary,
     location: vacancy.location
   })
-  //прокручиваем к форме
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-//отменить редактирование
 const cancelEditVacancy = () => {
   setEditingVacancyId(null)
   setVacancyForm({ title: '', description: '', salary: '', location: '' })
@@ -314,7 +302,6 @@ const handleSaveResume = async (event) => {
       try {
         await postApplication()
       } catch (err) {
-        //если у старого аккаунта нет профиля соискателя — создаём его и повторяем попытку
         if (String(err.message).includes('Профиль соискателя не найден')) {
           await fetchWithAuth('/user/applicant-profile', {
             method: 'POST',
@@ -402,7 +389,6 @@ const handleSaveResume = async (event) => {
       try {
         await postReview()
       } catch (err) {
-        //для старых аккаунтов без профиля соискателя — создаём профиль и повторяем
         if (String(err.message).includes('Профиль соискателя не найден')) {
           await fetchWithAuth('/user/applicant-profile', {
             method: 'POST',
@@ -452,7 +438,6 @@ const handleSaveResume = async (event) => {
   const handleDeleteVacancy = (vacancyId) => {
   confirmAction('Удалить вакансию?', async () => {
     try {
-      // Удаляем вакансию
       await fetch(`${API_URL}/vacancies/${vacancyId}`, {
         method: 'DELETE',
         headers: { 
@@ -461,7 +446,6 @@ const handleSaveResume = async (event) => {
         }
       })
       
-      //удаляем отклики на эту вакансию
       const relatedApplications = applications.filter(
         app => app.vacancyId === vacancyId
       )
@@ -489,7 +473,6 @@ const handleSaveResume = async (event) => {
   
   confirmAction('Удалить резюме?', async () => {
     try {
-      //сначала удаляем все отклики, связанные с этим резюме
       const relatedApplications = applications.filter(
         app => app.resumeId === ownResume.id
       )
@@ -504,7 +487,6 @@ const handleSaveResume = async (event) => {
         })
       }
       
-      //теперь удаляем само резюме
       const response = await fetch(`${API_URL}/resume/${ownResume.id}`, {
         method: 'DELETE',
         headers: { 
@@ -538,7 +520,6 @@ const handleSaveResume = async (event) => {
         }
       })
       
-      //ошибка 204 No Content это нормальный ответ для DELETE, не считаем ошибкой
       if (!response.ok && response.status !== 204) {
         const data = await response.json().catch(() => ({}))
         throw new Error(data.error || 'Не удалось удалить отзыв')
@@ -547,11 +528,9 @@ const handleSaveResume = async (event) => {
       await loadData()
       toast.success('Отзыв удалён')
     } catch (err) {
-      //показываем ошибку только если это реальная проблема сети
       if (err.message !== 'Failed to fetch' && err.message !== 'Не удалось удалить отзыв') {
         toast.error(err.message)
       } else {
-        //если ошибка сетевая, но данные могли удалиться, то всё равно обновляем
         await loadData()
         toast.success('Отзыв удалён')
       }

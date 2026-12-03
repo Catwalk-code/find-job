@@ -1,12 +1,9 @@
-// Вакансии: /vacancy/* (+ алиасы /vacancies для фронтенда)
 import { Router } from 'express';
 import { prisma } from '../db.js';
 import { authenticate, authorize } from '../middleware/auth.js';
 
 const router = Router();
 
-// Приведение вакансии к формату фронтенда: одно числовое поле salary
-// (null — «з/п не указана») и companyId = id пользователя-работодателя.
 function toFrontendVacancy(v) {
   const salaryFrom = Number(v.salaryFrom) || 0;
   const salaryTo = Number(v.salaryTo) || 0;
@@ -20,7 +17,6 @@ function toFrontendVacancy(v) {
   };
 }
 
-// GET /vacancies/ - список активных вакансий (публичный)
 router.get('/', async (_req, res) => {
   try {
     const vacancies = await prisma.vacancy.findMany({
@@ -35,7 +31,6 @@ router.get('/', async (_req, res) => {
   }
 });
 
-// GET /vacancies/:id — просмотр вакансии (публичный)
 router.get('/:id', async (req, res) => {
   const vacancy = await prisma.vacancy.findUnique({
     where: { id: Number(req.params.id) },
@@ -45,12 +40,10 @@ router.get('/:id', async (req, res) => {
   res.json(toFrontendVacancy(vacancy));
 });
 
-// POST /vacancies/ - создание вакансии (company)
 router.post('/', authenticate, authorize('company'), async (req, res) => {
   const company = await prisma.company.findUnique({ where: { userId: req.user.id } });
   if (!company) return res.status(400).json({ error: 'Профиль компании не найден' });
   const { title, description, location, isRemote } = req.body || {};
-  // фронтенд присылает одно поле salary; поддержим и salaryFrom/salaryTo
   const salary = Number(req.body.salary ?? req.body.salaryFrom) || 0;
   const salaryTo = Number(req.body.salaryTo) || 0;
   if (!title || !description || !location) {
@@ -70,7 +63,6 @@ router.post('/', authenticate, authorize('company'), async (req, res) => {
   res.status(201).json(toFrontendVacancy(vacancy));
 });
 
-// PUT /vacancies/:id - изменение вакансии (company-владелец или admin)
 router.put('/:id', authenticate, authorize('company', 'admin'), async (req, res) => {
   const id = Number(req.params.id);
   const vacancy = await prisma.vacancy.findUnique({ where: { id } });
@@ -99,7 +91,6 @@ router.put('/:id', authenticate, authorize('company', 'admin'), async (req, res)
   res.json(updated);
 });
 
-// DELETE /vacancies/:id - удаление вакансии (company-владелец или admin)
 router.delete('/:id', authenticate, authorize('company', 'admin'), async (req, res) => {
   const id = Number(req.params.id);
   const vacancy = await prisma.vacancy.findUnique({ where: { id } });

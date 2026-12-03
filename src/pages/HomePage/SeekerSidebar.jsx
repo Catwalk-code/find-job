@@ -20,7 +20,7 @@ export function SeekerSidebar({ user, ownResume, applicationsCount, invitationsC
         </a>
       </div>
 
-      {/*мини-карточка профиля соискателя*/}
+      {}
       <div className="profile-mini-card">
         <div className="profile-mini-header--user">
           <div className="profile-avatar">

@@ -14,7 +14,7 @@ function App() {
     <>
       <Header />
       <Routes>
-        {/*если залогинен, то показывает главную, иначе лендинг */}
+        {}
         <Route 
           path="/" 
           element={user ? <Navigate to="/home" /> : <WelcomePage />} 

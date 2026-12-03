@@ -1,4 +1,3 @@
-// Middleware авторизации (JWT) и проверки ролей.
 import jwt from 'jsonwebtoken';
 
 export const JWT_SECRET = process.env.JWT_SECRET || 'findjob-secret-key';
@@ -9,14 +8,13 @@ export function authenticate(req, res, next) {
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
   if (!token) return res.status(401).json({ error: 'Требуется авторизация' });
   try {
-    req.user = jwt.verify(token, JWT_SECRET); // { id, email, role }
+    req.user = jwt.verify(token, JWT_SECRET);
     next();
   } catch {
     return res.status(401).json({ error: 'Недействительный или просроченный токен' });
   }
 }
 
-// Ограничивает маршрут списком ролей: authorize('admin', 'company')
 export function authorize(...roles) {
   return (req, res, next) => {
     if (!req.user) return res.status(401).json({ error: 'Требуется авторизация' });

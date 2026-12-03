@@ -1,5 +1,3 @@
-// Точка входа REST API проекта FindJob (порт 4000).
-// Все данные читаются/пишутся через Prisma Client (Prisma 7 + адаптер pg).
 import express from 'express';
 import 'dotenv/config';
 
@@ -16,7 +14,6 @@ import { prisma } from './db.js';
 const app = express();
 app.use(express.json());
 
-// CORS — фронтенд (Vite, порт 5173) обращается к API напрямую (порт 4000)
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
@@ -25,7 +22,6 @@ app.use((req, res, next) => {
   next();
 });
 
-// Проверка соединения с базой данных
 app.get('/health', async (_req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
@@ -37,17 +33,14 @@ app.get('/health', async (_req, res) => {
 
 app.use('/auth', authRouter);
 app.use('/user', userRouter);
-// Алиасы старых путей json-server, на которые ориентируется фронтенд
 app.use('/vacancies', vacancyRouter);
 app.use('/resume', resumeRouter);
 app.use('/response', responseRouter);
 app.use('/applications', applicationRouter);
 app.use('/company', companyRouter);
 app.use('/review', reviewRouter);
-// Legacy frontend path for the public list of companies.
 app.get('/users', listCompanies);
 
-// 404 в едином формате ошибок
 app.use((_req, res) => res.status(404).json({ error: 'Маршрут не найден' }));
 
 const PORT = process.env.API_PORT || 4000;

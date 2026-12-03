@@ -20,7 +20,7 @@ export function CompanyDashboard({
   return (
     <div className="dashboard-grid">
       <div className="dashboard-main">
-        {/*форма создания/редактирования вакансии*/}
+        {}
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">
@@ -90,7 +90,7 @@ export function CompanyDashboard({
           </form>
         </section>
 
-        {/*список моих вакансий*/}
+        {}
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">Мои вакансии</h2>
@@ -139,7 +139,7 @@ export function CompanyDashboard({
       </div>
 
       <div className="dashboard-aside">
-        {/*резюме кандидатов*/}
+        {}
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">Резюме кандидатов</h2>
@@ -173,7 +173,7 @@ export function CompanyDashboard({
           ))}
         </section>
 
-        {/*отклики на мои вакансии*/}
+        {}
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">Отклики</h2>

@@ -1,7 +1,3 @@
-// Единая коллекция «applications» для фронтенда: /applications/*
-// Сервер хранит отклики на вакансии (Response) и приглашения компаний (Invite)
-// раздельно; фронтенд работает с одной коллекцией с полем type
-// ('vacancy_application' | 'resume_invite'). Здесь выполняется адаптация.
 import { Router } from 'express';
 import { prisma } from '../db.js';
 import { authenticate } from '../middleware/auth.js';
@@ -72,7 +68,6 @@ async function listForUser(req) {
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   }
 
-  // admin — всё
   const [responses, invites] = await Promise.all([
     prisma.response.findMany({
       include: { applicant: { select: { user: { select: { id: true } } } }, vacancy: { select: { company: { select: { userId: true } } } } },
@@ -83,7 +78,6 @@ async function listForUser(req) {
   return [...responses.map(responseToFrontend), ...invites.map(inviteToFrontend)];
 }
 
-// GET /applications — все отклики/приглашения, видимые текущему пользователю
 router.get('/', async (req, res) => {
   try {
     res.json(await listForUser(req));
@@ -93,7 +87,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// POST /applications — отклик (applicant) или приглашение (company)
 router.post('/', async (req, res) => {
   try {
     const body = req.body || {};
@@ -119,7 +112,6 @@ router.post('/', async (req, res) => {
           status: 'new',
         },
       });
-      // отклик требует резюме — если его не передали, берём основной
       if (!created.resumeId) {
         const primary = await prisma.resume.findFirst({ where: { applicantId: applicant.id } });
         if (primary) {
@@ -162,7 +154,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PUT /applications/:id — обновление записи (статус и т.п.)
 router.put('/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);
@@ -208,7 +199,6 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE /applications/:id — удаление своей записи
 router.delete('/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);

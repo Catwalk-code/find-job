@@ -1,4 +1,3 @@
-// Компании: /company/*
 // (отзывы о компаниях вынесены в routes/reviews.js — /review/*)
 import { Router } from 'express';
 import { prisma } from '../db.js';
@@ -6,7 +5,6 @@ import { authenticate, authorize } from '../middleware/auth.js';
 
 export const companyRouter = Router();
 
-// GET /company/ — список компаний (публичный)
 companyRouter.get('/', async (_req, res) => {
   const companies = await prisma.company.findMany({
     include: { _count: { select: { vacancies: true, reviews: true } } },
@@ -15,7 +13,6 @@ companyRouter.get('/', async (_req, res) => {
   res.json(companies);
 });
 
-// GET /company/:id — информация о компании (публичный)
 companyRouter.get('/:id', async (req, res) => {
   const company = await prisma.company.findUnique({
     where: { id: Number(req.params.id) },
@@ -25,7 +22,6 @@ companyRouter.get('/:id', async (req, res) => {
   res.json(company);
 });
 
-// PUT /company/:id — изменение данных компании (владелец-company или admin)
 companyRouter.put('/:id', authenticate, authorize('company', 'admin'), async (req, res) => {
   const id = Number(req.params.id);
   const company = await prisma.company.findUnique({ where: { id } });
@@ -43,7 +39,6 @@ companyRouter.put('/:id', authenticate, authorize('company', 'admin'), async (re
   res.json(updated);
 });
 
-// DELETE /company/:id — удаление компании (admin)
 companyRouter.delete('/:id', authenticate, authorize('admin'), async (req, res) => {
   try {
     await prisma.company.delete({ where: { id: Number(req.params.id) } });
