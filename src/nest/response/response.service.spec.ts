@@ -15,6 +15,7 @@ describe('ResponseService', () => {
     findCompanyByUserId: vi.fn(),
     findMy: vi.fn(),
     findApplications: vi.fn(),
+    findForCompany: vi.fn(),
   };
   let service: ResponseService;
   const applicantUser = { id: 10, email: 'user@example.com', role: 'applicant' as const };
@@ -128,5 +129,14 @@ describe('ResponseService', () => {
       companyId: companyUser.id,
     }]);
     expect(repository.findApplications).toHaveBeenCalledWith(applicantUser.id, 'applicant');
+  });
+
+  it('lists raw vacancy responses separately from combined applications', async () => {
+    const responses = [{ id: 50, vacancy: { title: 'Engineer' } }];
+    repository.findForCompany.mockResolvedValue(responses);
+
+    await expect(service.listResponses(companyUser)).resolves.toBe(responses);
+    expect(repository.findForCompany).toHaveBeenCalledWith(companyUser.id, 'company');
+    expect(repository.findApplications).not.toHaveBeenCalled();
   });
 });

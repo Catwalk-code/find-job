@@ -4,7 +4,6 @@ import { prisma } from '../db.js';
 import { authenticate, authorize } from '../middleware/auth.js';
 
 const router = Router();
-router.use(authenticate);
 
 async function getApplicant(req) {
   return prisma.applicant.findUnique({ where: { userId: req.user.id } });
@@ -22,7 +21,7 @@ router.get('/', async (_req, res) => {
             id: true,
             firstName: true,
             lastName: true,
-            user: { select: { id: true, email: true, name: true } },
+            user: { select: { id: true, name: true } },
           },
         },
       },
@@ -45,7 +44,7 @@ router.get('/', async (_req, res) => {
 });
 
 // GET /resume/my — список резюме текущего соискателя (applicant)
-router.get('/my', authorize('applicant'), async (req, res) => {
+router.get('/my', authenticate, authorize('applicant'), async (req, res) => {
   const applicant = await getApplicant(req);
   if (!applicant) return res.status(404).json({ error: 'Профиль соискателя не найден' });
   const resumes = await prisma.resume.findMany({
@@ -55,8 +54,8 @@ router.get('/my', authorize('applicant'), async (req, res) => {
   res.json(resumes);
 });
 
-// GET /resume/:id — просмотр резюме (владелец, company или admin)
-router.get('/:id', authorize('applicant', 'company', 'admin'), async (req, res) => {
+// GET /resume/:id — просмотр резюме (владелец или admin)
+router.get('/:id', authenticate, authorize('applicant', 'admin'), async (req, res) => {
   const resume = await prisma.resume.findUnique({
     where: { id: Number(req.params.id) },
     include: { applicant: { include: { user: { select: { email: true } } } } },
@@ -73,7 +72,7 @@ router.get('/:id', authorize('applicant', 'company', 'admin'), async (req, res) 
 });
 
 // POST /resume/ — создание резюме (applicant)
-router.post('/', authorize('applicant'), async (req, res) => {
+router.post('/', authenticate, authorize('applicant'), async (req, res) => {
   const applicant = await getApplicant(req);
   if (!applicant) return res.status(404).json({ error: 'Профиль соискателя не найден' });
   // фронтенд может присылать title/skills/experience либо поля «старого» формата (desiredPosition и т.п.)
@@ -96,7 +95,7 @@ router.post('/', authorize('applicant'), async (req, res) => {
 });
 
 // PUT /resume/:id — изменение резюме (только владелец)
-router.put('/:id', authorize('applicant'), async (req, res) => {
+router.put('/:id', authenticate, authorize('applicant'), async (req, res) => {
   const applicant = await getApplicant(req);
   const resume = await prisma.resume.findUnique({ where: { id: Number(req.params.id) } });
   if (!resume) return res.status(404).json({ error: 'Резюме не найдено' });
@@ -117,7 +116,7 @@ router.put('/:id', authorize('applicant'), async (req, res) => {
 });
 
 // DELETE /resume/:id — удаление резюме (владелец или admin)
-router.delete('/:id', authorize('applicant', 'admin'), async (req, res) => {
+router.delete('/:id', authenticate, authorize('applicant', 'admin'), async (req, res) => {
   const resume = await prisma.resume.findUnique({ where: { id: Number(req.params.id) } });
   if (!resume) return res.status(404).json({ error: 'Резюме не найдено' });
   if (req.user.role === 'applicant') {

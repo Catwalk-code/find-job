@@ -7,7 +7,7 @@ import { CreateResumeDto } from './dto/create-resume.dto';
 import { UpdateResumeDto } from './dto/update-resume.dto';
 
 @ApiTags('resume')
-@Controller(['resume', 'resumes'])
+@Controller('resume')
 export class ResumeController {
   constructor(private service: ResumeService) {}
   @Get() list() { return this.service.list(); }
@@ -19,7 +19,7 @@ export class ResumeController {
   @Get(':id')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('applicant', 'company', 'admin')
+  @Roles('applicant', 'admin')
   get(@Param('id') id: string, @CurrentUser() user: AuthUser) { return this.service.get(Number(id), user); }
   @Post()
   @ApiBearerAuth()
