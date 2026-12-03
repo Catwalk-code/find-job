@@ -4,7 +4,7 @@ import express from 'express';
 import 'dotenv/config';
 
 import authRouter from './routes/auth.js';
-import userRouter from './routes/users.js';
+import userRouter, { listCompanies } from './routes/users.js';
 import vacancyRouter from './routes/vacancies.js';
 import resumeRouter from './routes/resumes.js';
 import responseRouter from './routes/responses.js';
@@ -40,18 +40,12 @@ app.use('/user', userRouter);
 // Алиасы старых путей json-server, на которые ориентируется фронтенд
 app.use('/vacancies', vacancyRouter);
 app.use('/resume', resumeRouter);
-app.use('/resumes', resumeRouter);
 app.use('/response', responseRouter);
 app.use('/applications', applicationRouter);
 app.use('/company', companyRouter);
 app.use('/review', reviewRouter);
-app.use('/reviews', reviewRouter);
-// /users - публичный список компаний-работодателей (для сайдбаров и формы отзыва)
-app.get('/users', (_req, res, next) => {
-  _req.url = '/companies';
-  next();
-}, userRouter);
-app.use('/users', userRouter);
+// Legacy frontend path for the public list of companies.
+app.get('/users', listCompanies);
 
 // 404 в едином формате ошибок
 app.use((_req, res) => res.status(404).json({ error: 'Маршрут не найден' }));

@@ -79,6 +79,9 @@ export class ResponseService {
     return [...responseItems, ...inviteItems]
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }
+  listResponses(user: AuthUser) {
+    return this.repo.findForCompany(user.id, user.role);
+  }
   async update(id: number, body: any, user: AuthUser) {
     const found = await this.repo.findById(id);
     if (!found) throw new NotFoundException('Отклик не найден');
