@@ -8,7 +8,7 @@ const router = Router();
 
 // Публичный список компаний (работодателей) в формате фронтенда:
 // { id, name, role: 'company' } — используется для сайдбара и формы отзыва.
-router.get('/companies', async (_req, res) => {
+export async function listCompanies(_req, res) {
   try {
     const companies = await prisma.company.findMany({
       include: { user: { select: { id: true, email: true } } },
@@ -27,7 +27,9 @@ router.get('/companies', async (_req, res) => {
     console.error(e);
     res.status(500).json({ error: 'Внутренняя ошибка сервера' });
   }
-});
+}
+
+router.get('/companies', listCompanies);
 
 // GET /user/profile — профиль текущего пользователя (applicant, company, admin)
 router.get('/profile', authenticate, async (req, res) => {

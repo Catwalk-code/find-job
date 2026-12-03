@@ -47,6 +47,23 @@ reviewRouter.get('/', async (_req, res) => {
   }
 });
 
+// GET /review/my — отзывы текущего соискателя
+reviewRouter.get('/my', authenticate, authorize('applicant'), async (req, res) => {
+  try {
+    const applicant = await prisma.applicant.findUnique({ where: { userId: req.user.id } });
+    if (!applicant) return res.status(404).json({ error: 'Профиль соискателя не найден' });
+    const reviews = await prisma.review.findMany({
+      where: { seekerId: applicant.id },
+      include: { seeker: { select: { userId: true } } },
+      orderBy: { createdAt: 'desc' },
+    });
+    res.json(await Promise.all(reviews.map(toFrontend)));
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: 'Внутренняя ошибка сервера' });
+  }
+});
+
 // GET /review/company/:companyId — отзывы о компании (публичный)
 reviewRouter.get('/company/:companyId', async (req, res) => {
   const reviews = await prisma.review.findMany({
