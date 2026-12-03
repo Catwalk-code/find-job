@@ -1,7 +1,6 @@
 import { Rate } from 'antd'
 import VacancySalary from '../../components/VacancySalary/VacancySalary'
 
-//компонент действий с отзывом (редактирование/удаление)
 function ReviewActions({ review, onEdit, onDelete }) {
   return (
     <div className="review-actions">
@@ -21,7 +20,6 @@ function ReviewActions({ review, onEdit, onDelete }) {
   )
 }
 
-//карточка приглашения от компании (показывает должность из резюме)
 function InvitationCard({resume, company }) {
   return (
     <div className="application-card">
@@ -44,7 +42,6 @@ function InvitationCard({resume, company }) {
   )
 }
 
-//карточка отклика со статусом
 function ApplicationCard({ application, vacancy, company }) {
   const statusClass = application.status === 'new' 
     ? 'status-badge--new' 
@@ -73,7 +70,6 @@ function ApplicationCard({ application, vacancy, company }) {
   )
 }
 
-//карточка вакансии для списка доступных
 function VacancyCard({ vacancy, company, onApply }) {
   const getInitials = (name) => {
     if (!name) return 'ВК';
@@ -138,7 +134,6 @@ export function SeekerDashboard({
   startEditReview,
   handleDeleteReview 
 }) {
-  //фильтруем отклики и приглашения текущего пользователя
   const myApplications = applications.filter(
     (app) => app.seekerId === userId && app.type === 'vacancy_application'
   )
@@ -149,7 +144,7 @@ export function SeekerDashboard({
   return (
     <div className="dashboard-grid">
       <div className="dashboard-main">
-        {/*форма резюме*/}
+        {}
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">
@@ -199,7 +194,7 @@ export function SeekerDashboard({
           </form>
         </section>
 
-        {/*отклики*/}
+        {}
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">Мои отклики</h2>
@@ -225,7 +220,7 @@ export function SeekerDashboard({
           )}
         </section>
 
-        {/*приглашения*/}
+        {}
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">Приглашения от компаний</h2>
@@ -251,7 +246,7 @@ export function SeekerDashboard({
           )}
         </section>
 
-        {/*список вакансий для клиента*/}
+        {}
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">Список всех вакансий</h2>
@@ -270,7 +265,7 @@ export function SeekerDashboard({
       </div>
 
       <div className="dashboard-aside">
-        {/*форма отзыва*/}
+        {}
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">Оставить отзыв</h2>
@@ -340,7 +335,7 @@ export function SeekerDashboard({
           )}
         </section>
 
-        {/*отзывы*/}
+        {}
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">Отзывы о компаниях</h2>
@@ -354,7 +349,6 @@ export function SeekerDashboard({
               {reviews.slice(0, 3).map((review) => (
                 <article key={review.id} className="review-card">
                   {editingReviewId === review.id ? (
-                    /*форма редактирования на месте отзыва*/
                     <div className="review-edit-form">
                       <div className="review-edit-header">
                         <h3>Редактирование отзыва</h3>

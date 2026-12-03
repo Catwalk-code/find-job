@@ -51,10 +51,10 @@ function WelcomePage() {
           </div>
         </section>
 
-        {/*преимущества для соискателей и работодателей*/}
+        {}
         <section className="features-section">
           <div className="features-grid">
-            {/*карточка для соискателей*/}
+            {}
             <div className="feature-card">
               <div className="feature-icon feature-icon--seeker">
                 <span className="material-symbols-outlined">person_search</span>
@@ -77,7 +77,7 @@ function WelcomePage() {
               <Link to="/login" className="btn-outline btn-full">Загрузить резюме</Link>
             </div>
 
-            {/*карточка для работодателей*/}
+            {}
             <div className="feature-card">
               <div className="feature-icon feature-icon--employer">
                 <span className="material-symbols-outlined">business_center</span>
@@ -102,7 +102,7 @@ function WelcomePage() {
           </div>
         </section>
 
-        {/*последние вакансии*/}
+        {}
         <section className="vacancies-section">
           <div className="vacancies-header">
             <div>
@@ -111,7 +111,7 @@ function WelcomePage() {
               </div>
             </div>
           <div className="vacancies-grid">
-          {/*вакансия 1*/}
+          {}
           <div className="vacancy-card">
             <div className="vacancy-card-header">
               <div className="vacancy-logo vacancy-logo--t">T</div>
@@ -130,7 +130,7 @@ function WelcomePage() {
             </Link>
           </div>
 
-          {/*вакансия 2*/}
+          {}
           <div className="vacancy-card">
             <div className="vacancy-card-header">
               <div className="vacancy-logo vacancy-logo--d">D</div>
@@ -149,7 +149,7 @@ function WelcomePage() {
             </Link>
           </div>
 
-          {/*вакансия 3*/}
+          {}
           <div className="vacancy-card">
             <div className="vacancy-card-header">
               <div className="vacancy-logo vacancy-logo--g">G</div>
@@ -170,7 +170,7 @@ function WelcomePage() {
         </div>
         </section>
 
-        {/*секция призыва к действию*/}
+        {}
         <section className="cta-section">
           <div className="cta-content">
             <div className="cta-pattern"></div>

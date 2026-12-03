@@ -75,7 +75,6 @@ reviewRouter.get('/company/:companyId', async (req, res) => {
 });
 
 // POST /review/ — оставить отзыв (applicant)
-// body: { companyId, rating, comment | text }
 reviewRouter.post('/', authenticate, authorize('applicant'), async (req, res) => {
   try {
     const applicant = await prisma.applicant.findUnique({ where: { userId: req.user.id } });
@@ -92,7 +91,6 @@ reviewRouter.post('/', authenticate, authorize('applicant'), async (req, res) =>
       where: { companyId_seekerId: { companyId: company.id, seekerId: applicant.id } },
     });
     if (existing) {
-      // повторный отзыв — обновляем существующий (фронтенд поддерживает редактирование)
       const updated = await prisma.review.update({
         where: { id: existing.id },
         data: { rating: r, comment },

@@ -1,6 +1,5 @@
 @import '../LoginPage/LoginPage.css';
 
-/*дополнительные стили для выпадающего списка*/
 .form-select {
   width: 100%;
   padding: 12px;
@@ -47,7 +46,6 @@
   border-color: var(--color-accent);
 }
 
-/*стили для выбора внутри выпадающего списка*/
 .form-select option {
   padding: 10px;
   background-color: var(--color-white);

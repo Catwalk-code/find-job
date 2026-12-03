@@ -1,10 +1,7 @@
--- CreateEnum
 CREATE TYPE "Role" AS ENUM ('applicant', 'company', 'admin');
 
--- CreateEnum
 CREATE TYPE "ResponseStatus" AS ENUM ('new', 'viewed', 'interview', 'rejected', 'withdrawn', 'hired');
 
--- CreateTable
 CREATE TABLE "users" (
     "id" SERIAL NOT NULL,
     "email" VARCHAR(255) NOT NULL,
@@ -15,7 +12,6 @@ CREATE TABLE "users" (
     CONSTRAINT "users_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
 CREATE TABLE "companies" (
     "id" SERIAL NOT NULL,
     "user_id" INTEGER NOT NULL,
@@ -28,7 +24,6 @@ CREATE TABLE "companies" (
     CONSTRAINT "companies_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
 CREATE TABLE "applicants" (
     "id" SERIAL NOT NULL,
     "user_id" INTEGER NOT NULL,
@@ -40,7 +35,6 @@ CREATE TABLE "applicants" (
     CONSTRAINT "applicants_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
 CREATE TABLE "resumes" (
     "id" SERIAL NOT NULL,
     "applicant_id" INTEGER NOT NULL,
@@ -54,7 +48,6 @@ CREATE TABLE "resumes" (
     CONSTRAINT "resumes_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
 CREATE TABLE "vacancies" (
     "id" SERIAL NOT NULL,
     "company_id" INTEGER NOT NULL,
@@ -71,7 +64,6 @@ CREATE TABLE "vacancies" (
     CONSTRAINT "vacancies_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
 CREATE TABLE "responses" (
     "id" SERIAL NOT NULL,
     "vacancy_id" INTEGER NOT NULL,
@@ -85,7 +77,6 @@ CREATE TABLE "responses" (
     CONSTRAINT "responses_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
 CREATE TABLE "reviews" (
     "id" SERIAL NOT NULL,
     "company_id" INTEGER NOT NULL,
@@ -97,47 +88,32 @@ CREATE TABLE "reviews" (
     CONSTRAINT "reviews_pkey" PRIMARY KEY ("id")
 );
 
--- CreateIndex
 CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
 
--- CreateIndex
 CREATE UNIQUE INDEX "companies_user_id_key" ON "companies"("user_id");
 
--- CreateIndex
 CREATE UNIQUE INDEX "companies_name_key" ON "companies"("name");
 
--- CreateIndex
 CREATE UNIQUE INDEX "applicants_user_id_key" ON "applicants"("user_id");
 
--- CreateIndex
 CREATE UNIQUE INDEX "responses_vacancy_id_applicant_id_key" ON "responses"("vacancy_id", "applicant_id");
 
--- CreateIndex
 CREATE UNIQUE INDEX "reviews_company_id_seeker_id_key" ON "reviews"("company_id", "seeker_id");
 
--- AddForeignKey
 ALTER TABLE "companies" ADD CONSTRAINT "companies_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- AddForeignKey
 ALTER TABLE "applicants" ADD CONSTRAINT "applicants_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- AddForeignKey
 ALTER TABLE "resumes" ADD CONSTRAINT "resumes_applicant_id_fkey" FOREIGN KEY ("applicant_id") REFERENCES "applicants"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- AddForeignKey
 ALTER TABLE "vacancies" ADD CONSTRAINT "vacancies_company_id_fkey" FOREIGN KEY ("company_id") REFERENCES "companies"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- AddForeignKey
 ALTER TABLE "responses" ADD CONSTRAINT "responses_vacancy_id_fkey" FOREIGN KEY ("vacancy_id") REFERENCES "vacancies"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- AddForeignKey
 ALTER TABLE "responses" ADD CONSTRAINT "responses_applicant_id_fkey" FOREIGN KEY ("applicant_id") REFERENCES "applicants"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- AddForeignKey
 ALTER TABLE "responses" ADD CONSTRAINT "responses_resume_id_fkey" FOREIGN KEY ("resume_id") REFERENCES "resumes"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- AddForeignKey
 ALTER TABLE "reviews" ADD CONSTRAINT "reviews_company_id_fkey" FOREIGN KEY ("company_id") REFERENCES "companies"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- AddForeignKey
 ALTER TABLE "reviews" ADD CONSTRAINT "reviews_seeker_id_fkey" FOREIGN KEY ("seeker_id") REFERENCES "applicants"("id") ON DELETE CASCADE ON UPDATE CASCADE;

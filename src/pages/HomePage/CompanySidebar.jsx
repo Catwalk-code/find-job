@@ -20,7 +20,7 @@ export function CompanySidebar({ user, vacanciesCount, applicationsCount }) {
         </a>
       </div>
 
-      {/*мини-карточка профиля компании*/}
+      {}
       <div className="profile-mini-card">
         <div className="profile-mini-header--company">
           <div className="profile-avatar profile-avatar--company">
@@ -33,7 +33,7 @@ export function CompanySidebar({ user, vacanciesCount, applicationsCount }) {
         </div>
       </div>
 
-      {/*блоки статистики*/}
+      {}
       <div className="stat-card stat-card--primary">
         <p className="stat-card-label">Активных вакансий</p>
         <p className="stat-card-number">{vacanciesCount}</p>

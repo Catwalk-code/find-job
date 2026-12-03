@@ -1,4 +1,3 @@
-// Управление пользователями: /user/* (+ алиасы для фронтенда)
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { prisma } from '../db.js';
@@ -6,8 +5,6 @@ import { authenticate, authorize } from '../middleware/auth.js';
 
 const router = Router();
 
-// Публичный список компаний (работодателей) в формате фронтенда:
-// { id, name, role: 'company' } — используется для сайдбара и формы отзыва.
 export async function listCompanies(_req, res) {
   try {
     const companies = await prisma.company.findMany({
@@ -16,7 +13,7 @@ export async function listCompanies(_req, res) {
     });
     res.json(
       companies.map((c) => ({
-        id: c.userId,          // фронтенд связывает данные по id пользователя
+        id: c.userId,
         companyId: c.id,
         name: c.name,
         email: c.user.email,
@@ -31,7 +28,6 @@ export async function listCompanies(_req, res) {
 
 router.get('/companies', listCompanies);
 
-// GET /user/profile — профиль текущего пользователя (applicant, company, admin)
 router.get('/profile', authenticate, async (req, res) => {
   const user = await prisma.user.findUnique({
     where: { id: req.user.id },
@@ -42,10 +38,6 @@ router.get('/profile', authenticate, async (req, res) => {
   res.json(user);
 });
 
-// POST /user/applicant-profile — создать профиль соискателя для текущего
-// пользователя (нужен аккаунтам, созданным до миграции на Prisma: у них есть
-// роль applicant, но нет записи в таблице applicants, из-за чего невозможно
-// создать резюме или откликнуться на вакансию).
 router.post('/applicant-profile', authenticate, authorize('applicant'), async (req, res) => {
   try {
     const existing = await prisma.applicant.findUnique({ where: { userId: req.user.id } });
@@ -62,13 +54,12 @@ router.post('/applicant-profile', authenticate, authorize('applicant'), async (r
     });
     res.status(201).json(applicant);
   } catch (e) {
-    if (e?.code === 'P2002') return res.json({ ok: true }); // гонка — профиль уже создан
+    if (e?.code === 'P2002') return res.json({ ok: true });
     console.error(e);
     res.status(500).json({ error: 'Внутренняя ошибка сервера' });
   }
 });
 
-// GET /user/ — список всех пользователей (admin)
 router.get('/', authorize('admin'), async (_req, res) => {
   const users = await prisma.user.findMany({
     select: { id: true, email: true, role: true, createdAt: true },
@@ -76,7 +67,6 @@ router.get('/', authorize('admin'), async (_req, res) => {
   res.json(users);
 });
 
-// GET /user/:id — просмотр конкретного пользователя (admin)
 router.get('/:id', authorize('admin'), async (req, res) => {
   const user = await prisma.user.findUnique({
     where: { id: Number(req.params.id) },
@@ -87,7 +77,6 @@ router.get('/:id', authorize('admin'), async (req, res) => {
   res.json(user);
 });
 
-// POST /user/ — добавление пользователя (admin)
 router.post('/', authorize('admin'), async (req, res) => {
   try {
     const { email, password, role } = req.body || {};
@@ -108,7 +97,6 @@ router.post('/', authorize('admin'), async (req, res) => {
   }
 });
 
-// PUT /user/:id — изменение пользователя (admin или сам пользователь)
 router.put('/:id', authenticate, async (req, res) => {
   const id = Number(req.params.id);
   const isAdmin = req.user.role === 'admin';
@@ -119,7 +107,7 @@ router.put('/:id', authenticate, async (req, res) => {
   const data = {};
   if (email) data.email = email;
   if (password) data.passhash = bcrypt.hashSync(password, 10);
-  if (role && isAdmin) data.role = role; // смену роли может только админ
+  if (role && isAdmin) data.role = role;
   try {
     const user = await prisma.user.update({ where: { id }, data });
     delete user.passhash;
@@ -132,7 +120,6 @@ router.put('/:id', authenticate, async (req, res) => {
   }
 });
 
-// DELETE /user/:id — удаление пользователя (admin)
 router.delete('/:id', authorize('admin'), async (req, res) => {
   try {
     await prisma.user.delete({ where: { id: Number(req.params.id) } });
