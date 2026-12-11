@@ -42,7 +42,7 @@ export function CompanyDashboard({
                 setVacancyForm((prev) => ({ ...prev, title: e.target.value }))
               }
             />
-            <div className="form-row">
+            <div className="form-row form-row--salary">
               <input
                 className="form-input"
                 required
@@ -59,7 +59,7 @@ export function CompanyDashboard({
                 className="form-input"
                 type="number"
                 min="0"
-                placeholder="Зарплата (необязательно)"
+                placeholder="Зарплата от (необязательно)"
                 value={vacancyForm.salary}
                 onChange={(e) => {
                   const value = e.target.value.trim();
@@ -69,6 +69,24 @@ export function CompanyDashboard({
                     (Number(value) >= 0 && !isNaN(Number(value)))
                   ) {
                     setVacancyForm((prev) => ({ ...prev, salary: value }));
+                  }
+                }}
+                onWheel={(e) => e.target.blur()}
+              />
+              <input
+                className="form-input"
+                type="number"
+                min="1"
+                placeholder="Зарплата до (необязательно)"
+                value={vacancyForm.salaryTo}
+                onChange={(e) => {
+                  const value = e.target.value.trim();
+
+                  if (
+                    value === "" ||
+                    (Number(value) > 0 && !isNaN(Number(value)))
+                  ) {
+                    setVacancyForm((prev) => ({ ...prev, salaryTo: value }));
                   }
                 }}
                 onWheel={(e) => e.target.blur()}

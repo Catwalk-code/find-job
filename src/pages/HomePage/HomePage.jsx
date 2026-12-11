@@ -50,6 +50,7 @@ function HomePage() {
     title: "",
     description: "",
     salary: "",
+    salaryTo: "",
     location: "",
   });
   const [resumeForm, setResumeForm] = useState({
@@ -204,6 +205,17 @@ function HomePage() {
         return;
       }
     }
+    if (vacancyForm.salaryTo !== "") {
+      const salaryTo = Number(vacancyForm.salaryTo);
+      if (isNaN(salaryTo) || salaryTo <= 0) {
+        toast.error("Верхняя граница зарплаты должна быть больше 0");
+        return;
+      }
+      if (vacancyForm.salary !== "" && salaryTo <= Number(vacancyForm.salary)) {
+        toast.error("Верхняя граница должна быть больше нижней");
+        return;
+      }
+    }
 
     try {
       if (editingVacancyId) {
@@ -228,7 +240,13 @@ function HomePage() {
         });
         toast.success("Вакансия опубликована");
       }
-      setVacancyForm({ title: "", description: "", salary: "", location: "" });
+      setVacancyForm({
+        title: "",
+        description: "",
+        salary: "",
+        salaryTo: "",
+        location: "",
+      });
       await loadData();
     } catch (err) {
       toast.error(err.message);
@@ -240,7 +258,8 @@ function HomePage() {
     setVacancyForm({
       title: vacancy.title,
       description: vacancy.description,
-      salary: vacancy.salary,
+      salary: vacancy.salary ?? vacancy.salaryFrom ?? "",
+      salaryTo: vacancy.salaryTo ?? "",
       location: vacancy.location,
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -248,7 +267,13 @@ function HomePage() {
 
   const cancelEditVacancy = () => {
     setEditingVacancyId(null);
-    setVacancyForm({ title: "", description: "", salary: "", location: "" });
+    setVacancyForm({
+      title: "",
+      description: "",
+      salary: "",
+      salaryTo: "",
+      location: "",
+    });
   };
 
   const handleSaveResume = async (event) => {
