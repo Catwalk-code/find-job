@@ -19,7 +19,7 @@ export default defineConfig([
     },
   },
   {
-  files: ['src/server/**/*.js', 'email-service/**/*.js'],
+  files: ['email-service/**/*.js', 'scripts/**/*.mjs', 'prisma/**/*.js'],
   languageOptions: {
     globals: globals.node,
   },

@@ -15,7 +15,7 @@ prisma/seed.js           — тестовые данные (npx prisma db seed)
 prisma.config.ts         — CLI-конфиг Prisma 7 (путь до схемы, seed, DATABASE_URL)
 .env                     — DATABASE_URL
 API.md                   — описание API (маршруты, методы, роли доступа)
-src/server/              — REST API на Express + Prisma Client (порт 4000)
+src/nest/                 — REST API на NestJS + Prisma Client (порт 4000)
 ```
 
 ## Предметная область (схема БД)

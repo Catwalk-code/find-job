@@ -113,7 +113,7 @@ async function main() {
       applicantId: ivanov.id,
       isPrimary: true,
       title: 'Backend-разработчик (Node.js)',
-      skills: 'Node.js, Express, PostgreSQL, Docker',
+      skills: 'Node.js, NestJS, PostgreSQL, Docker',
       experience: '3 года в разработке микросервисов для финтеха, Минск.',
     },
   });

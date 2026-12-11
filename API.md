@@ -4,7 +4,7 @@
 соискатели откликаются на них и публикуют резюме, также соискатели могут оставлять
 отзывы о компаниях.
 
-Стек: Node.js + Express, PostgreSQL, **Prisma ORM 7** (driver-адаптер `@prisma/adapter-pg`).
+Стек: **NestJS**, PostgreSQL, **Prisma ORM 7** (driver-адаптер `@prisma/adapter-pg`).
 Авторизация — JWT-токен в заголовке `Authorization: Bearer <token>`.
 
 ## Роли системы
@@ -20,9 +20,8 @@
 
 Фронтенд обращается к API напрямую по базовому URL (в `src/pages/HomePage/HomePage.jsx`
 используется константа `API_URL = 'http://localhost:4000'`). В `vite.config.js` также описан
-прокси `/api/* → http://localhost:4000` с отбрасыванием префикса `/api`; middleware CORS
-в сервере не подключён, поэтому при прямых запросах фронтенд должен идти на порт 4000
-(или использовать прокси).
+прокси `/api/* → http://localhost:4000` с отбрасыванием префикса `/api`. NestJS включает
+CORS для запросов с фронтенда.
 
 ---
 
