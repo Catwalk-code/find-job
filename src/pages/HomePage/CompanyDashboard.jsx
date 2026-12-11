@@ -59,7 +59,7 @@ export function CompanyDashboard({
                 className="form-input"
                 type="number"
                 min="0"
-                placeholder="Зарплата от (необязательно)"
+                placeholder="Зарплата от"
                 value={vacancyForm.salary}
                 onChange={(e) => {
                   const value = e.target.value.trim();
@@ -77,7 +77,7 @@ export function CompanyDashboard({
                 className="form-input"
                 type="number"
                 min="1"
-                placeholder="Зарплата до (необязательно)"
+                placeholder="Зарплата до"
                 value={vacancyForm.salaryTo}
                 onChange={(e) => {
                   const value = e.target.value.trim();
