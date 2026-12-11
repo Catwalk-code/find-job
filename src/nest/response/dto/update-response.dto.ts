@@ -1,9 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsIn, IsString } from 'class-validator';
+import { ApiProperty } from "@nestjs/swagger";
+import { IsIn, IsString } from "class-validator";
 
 export class UpdateResponseDto {
-  @ApiProperty({ enum: ['viewed', 'interview', 'rejected', 'hired', 'withdrawn'] })
+  @ApiProperty({
+    enum: ["viewed", "interview", "rejected", "hired", "withdrawn"],
+  })
   @IsString()
-  @IsIn(['viewed', 'interview', 'rejected', 'hired', 'withdrawn'])
-  status!: 'viewed' | 'interview' | 'rejected' | 'hired' | 'withdrawn';
+  @IsIn(["viewed", "interview", "rejected", "hired", "withdrawn"])
+  status!: "viewed" | "interview" | "rejected" | "hired" | "withdrawn";
 }

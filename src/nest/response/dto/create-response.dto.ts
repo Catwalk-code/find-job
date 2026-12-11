@@ -1,5 +1,5 @@
-import { Type } from 'class-transformer';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from "class-transformer";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import {
   IsIn,
   IsInt,
@@ -7,13 +7,13 @@ import {
   IsString,
   MaxLength,
   Min,
-} from 'class-validator';
+} from "class-validator";
 
 export class CreateResponseDto {
-  @ApiPropertyOptional({ enum: ['vacancy_application', 'resume_invite'] })
+  @ApiPropertyOptional({ enum: ["vacancy_application", "resume_invite"] })
   @IsOptional()
-  @IsIn(['vacancy_application', 'resume_invite'])
-  type?: 'vacancy_application' | 'resume_invite';
+  @IsIn(["vacancy_application", "resume_invite"])
+  type?: "vacancy_application" | "resume_invite";
 
   @ApiPropertyOptional({ minimum: 1 })
   @IsOptional()

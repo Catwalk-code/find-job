@@ -65,7 +65,7 @@
   margin-bottom: auto;
 }
 
-.profile-mini-header--company{
+.profile-mini-header--company {
   display: flex;
   align-items: center;
   gap: 40px;
@@ -159,11 +159,11 @@
   margin: 0;
 }
 
-.stat-card--primary  {
+.stat-card--primary {
   color: white;
 }
 
-.material-symbols-outlined{
+.material-symbols-outlined {
   font-size: 32px;
   color: var(--on-secondary-container);
 }
@@ -276,7 +276,7 @@
 }
 
 .form-actions button {
-  flex: 1; 
+  flex: 1;
 }
 
 .applications-list {
@@ -378,32 +378,31 @@
 }
 
 .hp-vacancy-card-title-col {
-  flex: 0 0 40%; 
+  flex: 0 0 40%;
   min-width: 180px;
 }
 
 .hp-vacancy-card-company-col {
-  flex: 0 0 25%; 
+  flex: 0 0 25%;
   min-width: 140px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.hp-vacancy-card-title-text{
+.hp-vacancy-card-title-text {
   font-size: 16px;
   font-weight: 600;
   margin: 0;
-  white-space: normal; 
+  white-space: normal;
   overflow: visible;
   text-overflow: clip;
   word-break: break-word;
 }
 
-.hp-vacancy-card-company-name{
+.hp-vacancy-card-company-name {
   font-size: 14px;
 }
-
 
 .hp-vacancy-card-location {
   margin: 0;
@@ -549,7 +548,7 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-.btn-primary--home-page:active{
+.btn-primary--home-page:active {
   transform: translateY(1px);
 }
 
@@ -569,8 +568,8 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-.btn-outline:active{
-    transform: translateY(1px);
+.btn-outline:active {
+  transform: translateY(1px);
 }
 
 .btn-danger {
@@ -593,8 +592,8 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-.btn-danger:active{
-    transform: translateY(1px);
+.btn-danger:active {
+  transform: translateY(1px);
 }
 
 .btn-sm {
@@ -715,7 +714,7 @@
   line-height: 1.5;
   word-wrap: break-word;
   overflow-wrap: break-word;
-  word-break: break-word;  
+  word-break: break-word;
 }
 
 .review-card-author {
@@ -723,16 +722,16 @@
   font-size: 12px;
   color: var(--outline);
   font-style: italic;
-  text-align: center;  
-  margin:0;
+  text-align: center;
+  margin: 0;
 }
 
 .review-card-footer {
   display: flex;
   width: 50%;
-  justify-content: center;  
+  justify-content: center;
   align-items: center;
-  margin: 8px auto 4px;     
+  margin: 8px auto 4px;
 }
 
 .review-card-date {
@@ -740,7 +739,7 @@
   font-size: 12px;
   color: var(--outline);
   font-style: italic;
-  text-align: center;   
+  text-align: center;
 }
 
 .review-card-edited {
@@ -752,12 +751,11 @@
   text-align: center;
 }
 
-
 .review-actions {
   display: flex;
   gap: 8px;
-  width: 100%;              
-  justify-content: center;  
+  width: 100%;
+  justify-content: center;
 }
 
 .review-actions button {
@@ -855,15 +853,15 @@
     flex-direction: column;
     padding: 16px;
   }
-  
+
   .dashboard-sidebar {
     width: 100%;
   }
-  
+
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .hp-vacancies-grid {
     grid-template-columns: 1fr;
   }
@@ -908,7 +906,6 @@
   justify-content: flex-start;
 }
 
-
 .review-edit-form .btn-primary--home-page,
 .review-edit-form .btn-outline--reviews {
   flex: 1;
@@ -945,8 +942,8 @@
 }
 
 .btn-outline--reviews:active {
-    transform: translateY(1px);
-  }
+  transform: translateY(1px);
+}
 
 .list-item-actions {
   display: flex;
@@ -974,7 +971,7 @@
   height: 10px !important;
   min-width: 10px;
   min-height: 10px;
-  flex-shrink: 0; 
+  flex-shrink: 0;
   vertical-align: middle;
   margin: 0;
   display: inline-block;
@@ -987,20 +984,18 @@
   margin-left: 0;
 }
 
-
-
 @media (max-width: 1024px) {
   .dashboard-layout {
-    flex-direction: column; 
+    flex-direction: column;
     padding: 16px;
   }
 
   .dashboard-sidebar {
-    width: 100%; 
+    width: 100%;
   }
 
   .dashboard-grid {
-    grid-template-columns: 1fr; 
+    grid-template-columns: 1fr;
     gap: 16px;
   }
 }

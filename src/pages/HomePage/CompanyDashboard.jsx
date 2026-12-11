@@ -1,4 +1,4 @@
-import VacancySalary from '../../components/VacancySalary/VacancySalary'
+import VacancySalary from "../../components/VacancySalary/VacancySalary";
 
 export function CompanyDashboard({
   userId,
@@ -13,9 +13,9 @@ export function CompanyDashboard({
   incomingApplications,
   editingVacancyId,
   startEditVacancy,
-  cancelEditVacancy
+  cancelEditVacancy,
 }) {
-  const myVacancies = vacancies.filter((v) => v.companyId === userId)
+  const myVacancies = vacancies.filter((v) => v.companyId === userId);
 
   return (
     <div className="dashboard-grid">
@@ -24,10 +24,12 @@ export function CompanyDashboard({
         <section className="dashboard-section">
           <div className="section-header">
             <h2 className="section-title">
-              {editingVacancyId ? 'Редактировать вакансию' : 'Разместить вакансию'}
+              {editingVacancyId
+                ? "Редактировать вакансию"
+                : "Разместить вакансию"}
             </h2>
             <span className="material-symbols-outlined text-primary">
-              {editingVacancyId ? 'edit' : 'add_circle'}
+              {editingVacancyId ? "edit" : "add_circle"}
             </span>
           </div>
           <form onSubmit={handleCreateVacancy} className="dashboard-form">
@@ -36,7 +38,9 @@ export function CompanyDashboard({
               required
               placeholder="Название вакансии"
               value={vacancyForm.title}
-              onChange={(e) => setVacancyForm((prev) => ({ ...prev, title: e.target.value }))}
+              onChange={(e) =>
+                setVacancyForm((prev) => ({ ...prev, title: e.target.value }))
+              }
             />
             <div className="form-row">
               <input
@@ -44,23 +48,31 @@ export function CompanyDashboard({
                 required
                 placeholder="Локация"
                 value={vacancyForm.location}
-                onChange={(e) => setVacancyForm((prev) => ({ ...prev, location: e.target.value }))}
+                onChange={(e) =>
+                  setVacancyForm((prev) => ({
+                    ...prev,
+                    location: e.target.value,
+                  }))
+                }
               />
               <input
-              className="form-input"
-              type="number"
-              min="0"
-              placeholder="Зарплата (необязательно)"
-              value={vacancyForm.salary}
-              onChange={(e) => {
-              const value = e.target.value.trim()
-              
-              if (value === '' || (Number(value) >= 0 && !isNaN(Number(value)))) {
-                setVacancyForm((prev) => ({ ...prev, salary: value }))
-              }
-            }}
-              onWheel={(e) => e.target.blur()}
-            />
+                className="form-input"
+                type="number"
+                min="0"
+                placeholder="Зарплата (необязательно)"
+                value={vacancyForm.salary}
+                onChange={(e) => {
+                  const value = e.target.value.trim();
+
+                  if (
+                    value === "" ||
+                    (Number(value) >= 0 && !isNaN(Number(value)))
+                  ) {
+                    setVacancyForm((prev) => ({ ...prev, salary: value }));
+                  }
+                }}
+                onWheel={(e) => e.target.blur()}
+              />
             </div>
             <textarea
               className="form-input"
@@ -68,14 +80,19 @@ export function CompanyDashboard({
               rows={3}
               placeholder="Описание вакансии"
               value={vacancyForm.description}
-              onChange={(e) => setVacancyForm((prev) => ({ ...prev, description: e.target.value }))}
+              onChange={(e) =>
+                setVacancyForm((prev) => ({
+                  ...prev,
+                  description: e.target.value,
+                }))
+              }
             />
             <div className="form-actions">
               <button type="submit" className="btn-primary--home-page">
                 <span className="material-symbols-outlined">
-                  {editingVacancyId ? 'save' : 'publish'}
+                  {editingVacancyId ? "save" : "publish"}
                 </span>
-                {editingVacancyId ? 'Сохранить изменения' : 'Опубликовать'}
+                {editingVacancyId ? "Сохранить изменения" : "Опубликовать"}
               </button>
               {editingVacancyId && (
                 <button
@@ -104,36 +121,36 @@ export function CompanyDashboard({
           )}
           {myVacancies.map((vacancy) => (
             <article key={vacancy.id} className="list-item">
-            <div className="list-item-icon">
-              {vacancy.title.charAt(0).toUpperCase()}
-            </div>
-            <div className="list-item-content">
-              <h4 className="list-item-title">{vacancy.title}</h4>
-              <p className="list-item-text">{vacancy.description}</p>
-              <div className="list-item-meta">
-                <span className="material-symbols-outlined">location_on</span>
-                {vacancy.location}
-                <span className="material-symbols-outlined">payments</span>
-                <VacancySalary vacancy={vacancy} />
+              <div className="list-item-icon">
+                {vacancy.title.charAt(0).toUpperCase()}
+              </div>
+              <div className="list-item-content">
+                <h4 className="list-item-title">{vacancy.title}</h4>
+                <p className="list-item-text">{vacancy.description}</p>
+                <div className="list-item-meta">
+                  <span className="material-symbols-outlined">location_on</span>
+                  {vacancy.location}
+                  <span className="material-symbols-outlined">payments</span>
+                  <VacancySalary vacancy={vacancy} />
                 </div>
-            </div>
-            <div className="list-item-actions">
-              <button
-                onClick={() => startEditVacancy(vacancy)}
-                className="btn-outline btn-sm"
-                title="Редактировать"
-              >
-                <span className="material-symbols-outlined">edit</span>
-              </button>
-              <button
-                onClick={() => handleDeleteVacancy(vacancy.id)}
-                className="btn-danger btn-sm"
-                title="Удалить"
-              >
-                <span className="material-symbols-outlined">delete</span>
-              </button>
-            </div>
-          </article>
+              </div>
+              <div className="list-item-actions">
+                <button
+                  onClick={() => startEditVacancy(vacancy)}
+                  className="btn-outline btn-sm"
+                  title="Редактировать"
+                >
+                  <span className="material-symbols-outlined">edit</span>
+                </button>
+                <button
+                  onClick={() => handleDeleteVacancy(vacancy.id)}
+                  className="btn-danger btn-sm"
+                  title="Удалить"
+                >
+                  <span className="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+            </article>
           ))}
         </section>
       </div>
@@ -159,7 +176,7 @@ export function CompanyDashboard({
               <div className="list-item-content">
                 <h4 className="list-item-title">{resume.title}</h4>
                 <p className="list-item-subtitle">
-                  {usersById[resume.userId]?.name || 'Кандидат'}
+                  {usersById[resume.userId]?.name || "Кандидат"}
                 </p>
                 <p className="list-item-text">Навыки: {resume.skills}</p>
               </div>
@@ -192,7 +209,7 @@ export function CompanyDashboard({
                   {vacancies.find((v) => v.id === app.vacancyId)?.title}
                 </h4>
                 <p className="list-item-subtitle">
-                  {usersById[app.seekerId]?.name || 'Соискатель'}
+                  {usersById[app.seekerId]?.name || "Соискатель"}
                 </p>
               </div>
               <span className="status-badge status-badge--new">Новый</span>
@@ -201,5 +218,5 @@ export function CompanyDashboard({
         </section>
       </div>
     </div>
-  )
+  );
 }

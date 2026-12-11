@@ -16,6 +16,8 @@
     "db:studio": "prisma studio",
     "build": "vite build",
     "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "preview": "vite preview",
     "pg:local": "node scripts/pg-server.mjs"
   },
@@ -64,6 +66,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "prettier": "^3.10.2",
     "ts-node": "^10.9.2",
     "typescript": "~5.9.3",
     "vite": "^8.0.12",

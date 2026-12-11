@@ -1,11 +1,6 @@
-import { Transform } from 'class-transformer';
-import { ApiPropertyOptional } from '@nestjs/swagger';
-import {
-  IsBoolean,
-  IsOptional,
-  IsString,
-  MaxLength,
-} from 'class-validator';
+import { Transform } from "class-transformer";
+import { ApiPropertyOptional } from "@nestjs/swagger";
+import { IsBoolean, IsOptional, IsString, MaxLength } from "class-validator";
 
 export class CreateResumeDto {
   @ApiPropertyOptional({ maxLength: 255 })
@@ -42,7 +37,9 @@ export class CreateResumeDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @Transform(({ value }) => value === 'false' ? false : value === 'true' ? true : value)
+  @Transform(({ value }) =>
+    value === "false" ? false : value === "true" ? true : value,
+  )
   @IsBoolean()
   isPrimary?: boolean;
 }

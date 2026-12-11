@@ -1,42 +1,34 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
-import useAuthStore from './stores/authStore'
-import WelcomePage from './pages/WelcomePage/WelcomePage'
-import LoginPage from './pages/LoginPage/LoginPage'
-import RegisterPage from './pages/RegisterPage/RegisterPage'
-import Header from './components/Header/Header'
-import HomePage from './pages/HomePage/HomePage'
-
+import { Routes, Route, Navigate } from "react-router-dom";
+import useAuthStore from "./stores/authStore";
+import WelcomePage from "./pages/WelcomePage/WelcomePage";
+import LoginPage from "./pages/LoginPage/LoginPage";
+import RegisterPage from "./pages/RegisterPage/RegisterPage";
+import Header from "./components/Header/Header";
+import HomePage from "./pages/HomePage/HomePage";
 
 function App() {
-  const  { user } = useAuthStore()
+  const { user } = useAuthStore();
 
-    return (
+  return (
     <>
       <Header />
       <Routes>
         {}
-        <Route 
-          path="/" 
-          element={user ? <Navigate to="/home" /> : <WelcomePage />} 
-        />
-        
-        <Route 
-        path="/home"
-        element={user ? <HomePage /> : <Navigate to="/login" />} 
+        <Route
+          path="/"
+          element={user ? <Navigate to="/home" /> : <WelcomePage />}
         />
 
-        <Route 
-        path="/login" 
-        element={<LoginPage />} 
+        <Route
+          path="/home"
+          element={user ? <HomePage /> : <Navigate to="/login" />}
         />
-        <Route 
-        path="/register" 
-        element={<RegisterPage 
-        />} 
-        />
+
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
       </Routes>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

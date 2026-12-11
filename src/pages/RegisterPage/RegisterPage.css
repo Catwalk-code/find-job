@@ -1,4 +1,4 @@
-@import '../LoginPage/LoginPage.css';
+@import "../LoginPage/LoginPage.css";
 
 .form-select {
   width: 100%;
@@ -18,7 +18,7 @@
   padding-right: 35px;
 }
 
-.btn-primary--form{  
+.btn-primary--form {
   width: 100%;
   padding: 12px;
 
@@ -37,8 +37,8 @@
     background-color 0.2s ease,
     transform 0.15s ease,
     opacity 0.2s ease;
-    height: 46px;
-    margin-top: 0;
+  height: 46px;
+  margin-top: 0;
 }
 
 .form-select:focus {

@@ -3,7 +3,12 @@ export function CompanySidebar({ user, vacanciesCount, applicationsCount }) {
     <aside className="dashboard-sidebar">
       <div className="sidebar-nav">
         <a className="nav-item nav-item--active">
-          <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>dashboard</span>
+          <span
+            className="material-symbols-outlined"
+            style={{ fontVariationSettings: "'FILL' 1" }}
+          >
+            dashboard
+          </span>
           Панель управления
         </a>
         <a className="nav-item">
@@ -11,7 +16,9 @@ export function CompanySidebar({ user, vacanciesCount, applicationsCount }) {
           Мои вакансии ({vacanciesCount})
         </a>
         <a className="nav-item">
-          <span className="material-symbols-outlined">assignment_turned_in</span>
+          <span className="material-symbols-outlined">
+            assignment_turned_in
+          </span>
           Отклики ({applicationsCount})
         </a>
         <a className="nav-item">
@@ -24,10 +31,10 @@ export function CompanySidebar({ user, vacanciesCount, applicationsCount }) {
       <div className="profile-mini-card">
         <div className="profile-mini-header--company">
           <div className="profile-avatar profile-avatar--company">
-            {user?.name?.charAt(0) || 'C'}
+            {user?.name?.charAt(0) || "C"}
           </div>
           <div>
-            <p className="profile-name">{user?.name || 'Компания'}</p>
+            <p className="profile-name">{user?.name || "Компания"}</p>
             <p className="profile-title">Работодатель</p>
           </div>
         </div>
@@ -52,5 +59,5 @@ export function CompanySidebar({ user, vacanciesCount, applicationsCount }) {
         </p>
       </div>
     </aside>
-  )
+  );
 }

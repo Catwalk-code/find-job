@@ -1,39 +1,39 @@
-import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
-import toast from 'react-hot-toast'
-import useAuthStore from '../../stores/authStore'
-import './LoginPage.css'
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import toast from "react-hot-toast";
+import useAuthStore from "../../stores/authStore";
+import "./LoginPage.css";
 
 function LoginPage() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const navigate = useNavigate()
-  const { login } = useAuthStore()
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+  const { login } = useAuthStore();
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    
+    e.preventDefault();
+
     try {
-      const response = await fetch('http://localhost:4000/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
-      })
-      
-      const data = await response.json()
-      
+      const response = await fetch("http://localhost:4000/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
       if (response.ok) {
-        login(data.user, data.token || data.accessToken)
-        toast.success('Добро пожаловать!')
-        navigate('/home')
+        login(data.user, data.token || data.accessToken);
+        toast.success("Добро пожаловать!");
+        navigate("/home");
       } else {
-        toast.error('Введены неверные данные')
+        toast.error("Введены неверные данные");
       }
     } catch (error) {
-      console.error('Ошибка при входе:', error)
-      toast.error('Ошибка соединения с сервером: ' + error.message)
+      console.error("Ошибка при входе:", error);
+      toast.error("Ошибка соединения с сервером: " + error.message);
     }
-  }
+  };
 
   return (
     <div className="auth-page">
@@ -49,7 +49,7 @@ function LoginPage() {
             required
           />
         </div>
-        
+
         <div className="form-group">
           <input
             type="password"
@@ -60,17 +60,17 @@ function LoginPage() {
             required
           />
         </div>
-        
+
         <button type="submit" className="btn-primary--form">
           Войти
         </button>
       </form>
-      
+
       <p className="auth-footer">
         Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
       </p>
     </div>
-  )
+  );
 }
 
-export default LoginPage
+export default LoginPage;

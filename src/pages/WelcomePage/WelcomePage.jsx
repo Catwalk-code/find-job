@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom'
-import './WelcomePage.css'
-import Footer from '../../components/Footer/Footer'
-import CurrencySymbol from '../../components/CurrencySymbol/CurrencySymbol'
-import heroImage from '../../assets/heroImage.jpg'
+import { Link } from "react-router-dom";
+import "./WelcomePage.css";
+import Footer from "../../components/Footer/Footer";
+import CurrencySymbol from "../../components/CurrencySymbol/CurrencySymbol";
+import heroImage from "../../assets/heroImage.jpg";
 
 function WelcomePage() {
   return (
@@ -11,18 +11,18 @@ function WelcomePage() {
         <section className="hero-section">
           <div className="hero-content">
             <h1 className="hero-title">
-              Найдите новую{' '}
-              <span className="text-primary">профессию</span>{' '}
-              с лёгкостью
+              Найдите новую <span className="text-primary">профессию</span> с
+              лёгкостью
             </h1>
             <p className="hero-subtitle">
-              Связывайтесь с лучшими работодателями через платформу, созданную для увеличения скорости поиска работы
+              Связывайтесь с лучшими работодателями через платформу, созданную
+              для увеличения скорости поиска работы
             </p>
           </div>
 
           <div className="hero-image">
             <div className="hero-image-bg"></div>
-            <img 
+            <img
               src={heroImage}
               alt="Профессионал за работой"
               className="hero-img"
@@ -62,42 +62,74 @@ function WelcomePage() {
               <h2>Соискателям</h2>
               <ul>
                 <li>
-                  <span className="material-symbols-outlined check-icon">check_circle</span>
-                  <span>Подбор вакансий на основе ИИ по вашему уникальному профилю навыков.</span>
+                  <span className="material-symbols-outlined check-icon">
+                    check_circle
+                  </span>
+                  <span>
+                    Подбор вакансий на основе ИИ по вашему уникальному профилю
+                    навыков.
+                  </span>
                 </li>
                 <li>
-                  <span className="material-symbols-outlined check-icon">check_circle</span>
+                  <span className="material-symbols-outlined check-icon">
+                    check_circle
+                  </span>
                   <span>Прямое общение с проверенными HR-менеджерами.</span>
                 </li>
                 <li>
-                  <span className="material-symbols-outlined check-icon">check_circle</span>
-                  <span>Отслеживайте статус ваших откликов в режиме реального времени.</span>
+                  <span className="material-symbols-outlined check-icon">
+                    check_circle
+                  </span>
+                  <span>
+                    Отслеживайте статус ваших откликов в режиме реального
+                    времени.
+                  </span>
                 </li>
               </ul>
-              <Link to="/login" className="btn-outline btn-full">Загрузить резюме</Link>
+              <Link to="/login" className="btn-outline btn-full">
+                Загрузить резюме
+              </Link>
             </div>
 
             {}
             <div className="feature-card">
               <div className="feature-icon feature-icon--employer">
-                <span className="material-symbols-outlined">business_center</span>
+                <span className="material-symbols-outlined">
+                  business_center
+                </span>
               </div>
               <h2>Работодателям</h2>
               <ul>
                 <li>
-                  <span className="material-symbols-outlined check-icon">check_circle</span>
-                  <span>Публикуйте вакансии и охватите более 45к активных специалистов.</span>
+                  <span className="material-symbols-outlined check-icon">
+                    check_circle
+                  </span>
+                  <span>
+                    Публикуйте вакансии и охватите более 45к активных
+                    специалистов.
+                  </span>
                 </li>
                 <li>
-                  <span className="material-symbols-outlined check-icon">check_circle</span>
-                  <span>Умная фильтрация для выявления лучших 5% кандидатов.</span>
+                  <span className="material-symbols-outlined check-icon">
+                    check_circle
+                  </span>
+                  <span>
+                    Умная фильтрация для выявления лучших 5% кандидатов.
+                  </span>
                 </li>
                 <li>
-                  <span className="material-symbols-outlined check-icon">check_circle</span>
-                  <span>Инструменты бренда работодателя для демонстрации культуры компании.</span>
+                  <span className="material-symbols-outlined check-icon">
+                    check_circle
+                  </span>
+                  <span>
+                    Инструменты бренда работодателя для демонстрации культуры
+                    компании.
+                  </span>
                 </li>
               </ul>
-              <Link to="/login" className="btn-primary--welcome btn-full">Разместить вакансию</Link>
+              <Link to="/login" className="btn-primary--welcome btn-full">
+                Разместить вакансию
+              </Link>
             </div>
           </div>
         </section>
@@ -108,66 +140,75 @@ function WelcomePage() {
             <div>
               <h2>Последние вакансии</h2>
               <p>Новые возможности, опубликованные за последние 24 часа</p>
-              </div>
             </div>
+          </div>
           <div className="vacancies-grid">
-          {}
-          <div className="vacancy-card">
-            <div className="vacancy-card-header">
-              <div className="vacancy-logo vacancy-logo--t">T</div>
-              <span className="vacancy-badge">Полная занятость</span>
+            {}
+            <div className="vacancy-card">
+              <div className="vacancy-card-header">
+                <div className="vacancy-logo vacancy-logo--t">T</div>
+                <span className="vacancy-badge">Полная занятость</span>
+              </div>
+              <h3>Product Designer</h3>
+              <p className="vacancy-company">Fresh Design</p>
+              <div className="vacancy-meta">
+                <span className="material-symbols-outlined">location_on</span>
+                Минск
+                <span className="material-symbols-outlined">payments</span>
+                от 2500 <CurrencySymbol size={14} />
+              </div>
+              <Link
+                to="/login"
+                className="btn-outline btn-full vacancy-apply-btn"
+              >
+                Откликнуться
+              </Link>
             </div>
-            <h3>Product Designer</h3>
-            <p className="vacancy-company">Fresh Design</p>
-            <div className="vacancy-meta">
-              <span className="material-symbols-outlined">location_on</span>
-              Минск
-              <span className="material-symbols-outlined">payments</span>
-              от 2500 <CurrencySymbol size={14} />
-            </div>
-            <Link to="/login" className="btn-outline btn-full vacancy-apply-btn">
-              Откликнуться
-            </Link>
-          </div>
 
-          {}
-          <div className="vacancy-card">
-            <div className="vacancy-card-header">
-              <div className="vacancy-logo vacancy-logo--d">D</div>
-              <span className="vacancy-badge">Удаленно</span>
+            {}
+            <div className="vacancy-card">
+              <div className="vacancy-card-header">
+                <div className="vacancy-logo vacancy-logo--d">D</div>
+                <span className="vacancy-badge">Удаленно</span>
+              </div>
+              <h3>Senior Backend Developer</h3>
+              <p className="vacancy-company">DataFlow Systems</p>
+              <div className="vacancy-meta">
+                <span className="material-symbols-outlined">location_on</span>
+                Удаленно
+                <span className="material-symbols-outlined">payments</span>
+                от 6500 <CurrencySymbol size={14} />
+              </div>
+              <Link
+                to="/login"
+                className="btn-outline btn-full vacancy-apply-btn"
+              >
+                Откликнуться
+              </Link>
             </div>
-            <h3>Senior Backend Developer</h3>
-            <p className="vacancy-company">DataFlow Systems</p>
-            <div className="vacancy-meta">
-              <span className="material-symbols-outlined">location_on</span>
-              Удаленно
-              <span className="material-symbols-outlined">payments</span>
-              от 6500 <CurrencySymbol size={14} />
-            </div>
-            <Link to="/login" className="btn-outline btn-full vacancy-apply-btn">
-              Откликнуться
-            </Link>
-          </div>
 
-          {}
-          <div className="vacancy-card">
-            <div className="vacancy-card-header">
-              <div className="vacancy-logo vacancy-logo--g">G</div>
-              <span className="vacancy-badge">Гибрид</span>
+            {}
+            <div className="vacancy-card">
+              <div className="vacancy-card-header">
+                <div className="vacancy-logo vacancy-logo--g">G</div>
+                <span className="vacancy-badge">Гибрид</span>
+              </div>
+              <h3>Marketing specialist</h3>
+              <p className="vacancy-company">GreenGlobal</p>
+              <div className="vacancy-meta">
+                <span className="material-symbols-outlined">location_on</span>
+                Гомель
+                <span className="material-symbols-outlined">payments</span>
+                от 1200 <CurrencySymbol size={14} />
+              </div>
+              <Link
+                to="/login"
+                className="btn-outline btn-full vacancy-apply-btn"
+              >
+                Откликнуться
+              </Link>
             </div>
-            <h3>Marketing specialist</h3>
-            <p className="vacancy-company">GreenGlobal</p>
-            <div className="vacancy-meta">
-              <span className="material-symbols-outlined">location_on</span>
-              Гомель
-              <span className="material-symbols-outlined">payments</span>
-              от 1200 <CurrencySymbol size={14} />
-            </div>
-            <Link to="/login" className="btn-outline btn-full vacancy-apply-btn">
-              Откликнуться
-            </Link>
           </div>
-        </div>
         </section>
 
         {}
@@ -175,17 +216,25 @@ function WelcomePage() {
           <div className="cta-content">
             <div className="cta-pattern"></div>
             <h2>Готовы изменить свою карьеру?</h2>
-            <p>Присоединяйтесь к тысячам профессионалов, которые нашли работу своей мечты на findjob.by. Ваша следующая возможность — всего в одном клике.</p>
+            <p>
+              Присоединяйтесь к тысячам профессионалов, которые нашли работу
+              своей мечты на findjob.by. Ваша следующая возможность — всего в
+              одном клике.
+            </p>
             <div className="cta-buttons">
-              <Link to="/register" className="btn-white">Создать аккаунт</Link>
-              <Link to="/login" className="btn-outline-white">Войти</Link>
+              <Link to="/register" className="btn-white">
+                Создать аккаунт
+              </Link>
+              <Link to="/login" className="btn-outline-white">
+                Войти
+              </Link>
             </div>
           </div>
         </section>
       </main>
       <Footer />
     </div>
-  )
+  );
 }
 
-export default WelcomePage
+export default WelcomePage;

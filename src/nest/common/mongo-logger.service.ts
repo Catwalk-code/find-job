@@ -1,5 +1,5 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { Collection, MongoClient } from 'mongodb';
+import { Injectable, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
+import { Collection, MongoClient } from "mongodb";
 
 export interface ErrorLog {
   status: number;
@@ -16,16 +16,21 @@ export class MongoLoggerService implements OnModuleInit, OnModuleDestroy {
   private collection: Collection<ErrorLog> | null = null;
 
   async onModuleInit() {
-    const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017';
-    const dbName = process.env.MONGODB_DB || 'findjob';
+    const uri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017";
+    const dbName = process.env.MONGODB_DB || "findjob";
     this.client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
 
     try {
       await this.client.connect();
-      this.collection = this.client.db(dbName).collection<ErrorLog>('error_logs');
+      this.collection = this.client
+        .db(dbName)
+        .collection<ErrorLog>("error_logs");
       await this.collection.createIndex({ timestamp: -1 });
     } catch (error) {
-      console.error('MongoDB недоступна; логирование ошибок в БД отключено:', (error as Error).message);
+      console.error(
+        "MongoDB недоступна; логирование ошибок в БД отключено:",
+        (error as Error).message,
+      );
     }
   }
 
@@ -38,7 +43,10 @@ export class MongoLoggerService implements OnModuleInit, OnModuleDestroy {
     try {
       await this.collection.insertOne(log);
     } catch (error) {
-      console.error('Не удалось сохранить ошибку в MongoDB:', (error as Error).message);
+      console.error(
+        "Не удалось сохранить ошибку в MongoDB:",
+        (error as Error).message,
+      );
     }
   }
 }

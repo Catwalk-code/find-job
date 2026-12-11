@@ -15,10 +15,11 @@
   --accent-border: var(--color-accent);
   --social-bg: rgba(222, 242, 241, 0.8);
   --shadow:
-    rgba(23, 37, 42, 0.16) 0 10px 15px -3px, rgba(23, 37, 42, 0.08) 0 4px 6px -2px;
+    rgba(23, 37, 42, 0.16) 0 10px 15px -3px,
+    rgba(23, 37, 42, 0.08) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -39,8 +40,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Hanken Grotesk', sans-serif;
-  background-color: #FEFFFF;
+  font-family: "Hanken Grotesk", sans-serif;
+  background-color: #feffff;
   color: #0f1e22;
 }
 

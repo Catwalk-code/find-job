@@ -1,5 +1,5 @@
 .header {
-  background-color: #FEFFFF;
+  background-color: #feffff;
   border-bottom: 2px solid var(--border);
   padding: 15px 30px;
   display: flex;
@@ -73,7 +73,10 @@
   border-radius: 8px;
   font-weight: 500;
   font-size: 14px;
-  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
   height: 42.1px;
 }
 
@@ -93,7 +96,9 @@
   border-radius: 8px;
   font-weight: 500;
   font-size: 14px;
-  transition: opacity 0.2s, box-shadow 0.2s;
+  transition:
+    opacity 0.2s,
+    box-shadow 0.2s;
 }
 
 .btn-filled:hover {

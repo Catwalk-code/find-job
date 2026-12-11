@@ -1,9 +1,19 @@
-export function SeekerSidebar({ user, ownResume, applicationsCount, invitationsCount }) {
+export function SeekerSidebar({
+  user,
+  ownResume,
+  applicationsCount,
+  invitationsCount,
+}) {
   return (
     <aside className="dashboard-sidebar">
       <div className="sidebar-nav">
         <a className="nav-item nav-item--active">
-          <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>dashboard</span>
+          <span
+            className="material-symbols-outlined"
+            style={{ fontVariationSettings: "'FILL' 1" }}
+          >
+            dashboard
+          </span>
           Панель управления
         </a>
         <a className="nav-item">
@@ -11,7 +21,9 @@ export function SeekerSidebar({ user, ownResume, applicationsCount, invitationsC
           Моё резюме
         </a>
         <a className="nav-item">
-          <span className="material-symbols-outlined">assignment_turned_in</span>
+          <span className="material-symbols-outlined">
+            assignment_turned_in
+          </span>
           Отклики ({applicationsCount})
         </a>
         <a className="nav-item">
@@ -24,22 +36,25 @@ export function SeekerSidebar({ user, ownResume, applicationsCount, invitationsC
       <div className="profile-mini-card">
         <div className="profile-mini-header--user">
           <div className="profile-avatar">
-            {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+            {user?.name?.charAt(0)?.toUpperCase() || "U"}
           </div>
           <div>
-            <p className="profile-name">{user?.name || 'Пользователь'}</p>
-            <p className="profile-title">{ownResume?.title || 'Соискатель'}</p>
+            <p className="profile-name">{user?.name || "Пользователь"}</p>
+            <p className="profile-title">{ownResume?.title || "Соискатель"}</p>
           </div>
         </div>
         <div className="profile-progress">
           <div className="profile-progress-header">
             <span className="text-label-sm">Заполненность профиля</span>
             <span className="text-label-sm text-primary">
-              {ownResume ? '100%' : '0%'}
+              {ownResume ? "100%" : "0%"}
             </span>
           </div>
           <div className="progress-bar">
-            <div className="progress-bar-fill" style={{ width: ownResume ? '100%' : '0%' }}></div>
+            <div
+              className="progress-bar-fill"
+              style={{ width: ownResume ? "100%" : "0%" }}
+            ></div>
           </div>
         </div>
       </div>
@@ -52,5 +67,5 @@ export function SeekerSidebar({ user, ownResume, applicationsCount, invitationsC
         </p>
       </div>
     </aside>
-  )
+  );
 }

@@ -1,55 +1,58 @@
-import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
-import toast from 'react-hot-toast'
-import './RegisterPage.css'
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import toast from "react-hot-toast";
+import "./RegisterPage.css";
 
 const capitalizeWords = (str) => {
   return str
-    .split(' ')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-    .join(' ')
-}
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+};
 
 function RegisterPage() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [name, setName] = useState('')
-  const [role, setRole] = useState('seeker')
-  const navigate = useNavigate()
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [role, setRole] = useState("seeker");
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    
+    e.preventDefault();
+
     try {
-      const response = await fetch('http://localhost:4000/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, name, role })
-      })
-      
-      const data = await response.json()
-      
+      const response = await fetch("http://localhost:4000/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password, name, role }),
+      });
+
+      const data = await response.json();
+
       if (response.ok) {
-        toast.success('Регистрация успешна! Теперь войдите.')
-        navigate('/login')
+        toast.success("Регистрация успешна! Теперь войдите.");
+        navigate("/login");
       } else {
-        toast.error('Ошибка регистрации: ' + (data.message || data.error || 'Неизвестная ошибка'))
+        toast.error(
+          "Ошибка регистрации: " +
+            (data.message || data.error || "Неизвестная ошибка"),
+        );
       }
     } catch (error) {
-      console.error('Ошибка при регистрации:', error)
-      toast.error('Ошибка соединения с сервером: ' + error.message)
+      console.error("Ошибка при регистрации:", error);
+      toast.error("Ошибка соединения с сервером: " + error.message);
     }
-  }
+  };
 
   const handleNameChange = (e) => {
-  const value = e.target.value
-  
-  if (role === 'seeker') {
-    setName(capitalizeWords(value))
-  } else {
-    setName(value)
-  }
-}
+    const value = e.target.value;
+
+    if (role === "seeker") {
+      setName(capitalizeWords(value));
+    } else {
+      setName(value);
+    }
+  };
 
   return (
     <div className="auth-page">
@@ -59,13 +62,13 @@ function RegisterPage() {
           <input
             type="text"
             className="form-input"
-            placeholder={role === 'company' ? 'Название компании' : 'ФИО'}
+            placeholder={role === "company" ? "Название компании" : "ФИО"}
             value={name}
             onChange={handleNameChange}
             required
           />
         </div>
-        
+
         <div className="form-group">
           <input
             type="email"
@@ -76,7 +79,7 @@ function RegisterPage() {
             required
           />
         </div>
-        
+
         <div className="form-group">
           <input
             type="password"
@@ -87,7 +90,7 @@ function RegisterPage() {
             required
           />
         </div>
-        
+
         <div className="form-group">
           <select
             className="form-select"
@@ -99,17 +102,17 @@ function RegisterPage() {
             <option value="company">Компания</option>
           </select>
         </div>
-        
+
         <button type="submit" className="btn-primary--form">
           Зарегистрироваться
         </button>
       </form>
-      
+
       <p className="auth-footer">
         Уже есть аккаунт? <Link to="/login">Войти</Link>
       </p>
     </div>
-  )
+  );
 }
 
-export default RegisterPage
+export default RegisterPage;
