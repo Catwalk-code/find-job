@@ -7,7 +7,8 @@ import {
   Put,
   UseGuards,
 } from "@nestjs/common";
-import { ApiBearerAuth, ApiResponse, ApiTags } from "@nestjs/swagger";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
+import { ApiResponse } from "../common/api-response.decorator";
 import { AuthUser, JwtAuthGuard, Roles, RolesGuard } from "../common/auth";
 import { CurrentUser } from "../common/decorators";
 import { CompanyService } from "./company.service";
