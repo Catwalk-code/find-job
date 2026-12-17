@@ -18,7 +18,6 @@ export class VacancyService {
       ...v,
       salaryFrom: from > 0 ? from : null,
       salaryTo: to > 0 ? to : null,
-      salary: from > 0 ? from : null,
       companyId: v.company?.userId ?? v.companyId ?? null,
       companyName: v.company?.name,
     };
@@ -37,14 +36,14 @@ export class VacancyService {
     if (!company) throw new BadRequestException("Профиль компании не найден");
     if (!body.title || !body.description || !body.location)
       throw new BadRequestException("Заполните обязательные поля");
-    const salary = Number(body.salary ?? body.salaryFrom) || 0;
+    const salaryFrom = Number(body.salaryFrom) || 0;
     const salaryTo = Number(body.salaryTo) || 0;
     const created = await this.repo.create({
       companyId: company.id,
       title: body.title,
       description: body.description,
-      salaryFrom: salary,
-      salaryTo: salaryTo > salary ? salaryTo : salary,
+      salaryFrom,
+      salaryTo: salaryTo > salaryFrom ? salaryTo : salaryFrom,
       location: body.location,
       isRemote: Boolean(body.isRemote),
     });
@@ -61,10 +60,10 @@ export class VacancyService {
     const data: any = {};
     for (const key of ["title", "description", "location"])
       if (body[key] !== undefined) data[key] = body[key];
-    if (body.salary !== undefined || body.salaryFrom !== undefined) {
-      const salary = Number(body.salary ?? body.salaryFrom) || 0;
-      data.salaryFrom = salary;
-      data.salaryTo = Math.max(salary, Number(body.salaryTo) || 0);
+    if (body.salaryFrom !== undefined || body.salaryTo !== undefined) {
+      const salaryFrom = Number(body.salaryFrom ?? found.salaryFrom) || 0;
+      data.salaryFrom = salaryFrom;
+      data.salaryTo = Math.max(salaryFrom, Number(body.salaryTo) || 0);
     }
     if (body.isRemote !== undefined) data.isRemote = Boolean(body.isRemote);
     if (body.isActive !== undefined) data.isActive = Boolean(body.isActive);

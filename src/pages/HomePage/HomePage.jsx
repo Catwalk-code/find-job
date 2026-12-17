@@ -49,7 +49,7 @@ function HomePage() {
   const [vacancyForm, setVacancyForm] = useState({
     title: "",
     description: "",
-    salary: "",
+    salaryFrom: "",
     salaryTo: "",
     location: "",
   });
@@ -198,9 +198,9 @@ function HomePage() {
   const handleCreateVacancy = async (event) => {
     event.preventDefault();
 
-    if (vacancyForm.salary !== "") {
-      const salary = Number(vacancyForm.salary);
-      if (isNaN(salary) || salary <= 0) {
+    if (vacancyForm.salaryFrom !== "") {
+      const salaryFrom = Number(vacancyForm.salaryFrom);
+      if (isNaN(salaryFrom) || salaryFrom <= 0) {
         toast.error("Зарплата должна быть больше 0");
         return;
       }
@@ -211,7 +211,10 @@ function HomePage() {
         toast.error("Верхняя граница зарплаты должна быть больше 0");
         return;
       }
-      if (vacancyForm.salary !== "" && salaryTo <= Number(vacancyForm.salary)) {
+      if (
+        vacancyForm.salaryFrom !== "" &&
+        salaryTo <= Number(vacancyForm.salaryFrom)
+      ) {
         toast.error("Верхняя граница должна быть больше нижней");
         return;
       }
@@ -243,7 +246,7 @@ function HomePage() {
       setVacancyForm({
         title: "",
         description: "",
-        salary: "",
+        salaryFrom: "",
         salaryTo: "",
         location: "",
       });
@@ -258,8 +261,11 @@ function HomePage() {
     setVacancyForm({
       title: vacancy.title,
       description: vacancy.description,
-      salary: vacancy.salary ?? vacancy.salaryFrom ?? "",
-      salaryTo: vacancy.salaryTo ?? "",
+      salaryFrom: vacancy.salaryFrom ?? "",
+      salaryTo:
+        Number(vacancy.salaryTo) > Number(vacancy.salaryFrom ?? 0)
+          ? vacancy.salaryTo
+          : "",
       location: vacancy.location,
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -270,7 +276,7 @@ function HomePage() {
     setVacancyForm({
       title: "",
       description: "",
-      salary: "",
+      salaryFrom: "",
       salaryTo: "",
       location: "",
     });

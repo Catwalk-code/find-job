@@ -8,10 +8,7 @@ const errorExamples: Record<number, unknown> = {
   404: { error: "Ресурс не найден" },
   409: { error: "Конфликт данных" },
   500: { error: "Внутренняя ошибка сервера" },
-  503: {
-    error: "Проверка базы данных не прошла",
-    database: "Подключение к базе данных недоступно",
-  },
+  503: { error: "Проверка базы данных не прошла" },
 };
 
 function successExample(status: number, description: string) {
@@ -63,7 +60,6 @@ function successExample(status: number, description: string) {
       description: "Разработка веб-приложения",
       salaryFrom: 100000,
       salaryTo: 150000,
-      salary: 100000,
       location: "Москва",
       isRemote: false,
     };
@@ -127,6 +123,21 @@ export function ApiResponse(options: ApiResponseOptions): MethodDecorator {
     status >= 400
       ? (errorExamples[status] ?? { error: "Ошибка запроса" })
       : successExample(status, options.description ?? "");
+
+  if (status >= 400) {
+    const explicitExample = "example" in options ? options.example : undefined;
+    return NestApiResponse({
+      ...options,
+      schema: {
+        type: "object",
+        properties: {
+          error: { type: "string", description: "Сообщение об ошибке" },
+        },
+        required: ["error"],
+      },
+      example: explicitExample ?? example,
+    });
+  }
 
   if ("schema" in options) {
     return NestApiResponse({
