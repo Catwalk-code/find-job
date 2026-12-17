@@ -16,7 +16,13 @@ export class AuthController {
     description:
       "Регистрация прошла успешно, создан пользователь и выдан токен",
   })
-  @ApiResponse({ status: 400, description: "Некорректные данные регистрации" })
+  @ApiResponse({
+    status: 400,
+    description: "Некорректные данные регистрации",
+    example: {
+      error: "Поле email должно содержать корректный адрес электронной почты.",
+    },
+  })
   @ApiResponse({
     status: 409,
     description: "Пользователь с таким email уже существует",
@@ -37,8 +43,15 @@ export class AuthController {
   @ApiResponse({
     status: 400,
     description: "Некорректный формат email или пароля",
+    example: {
+      error: "Поле email должно содержать корректный адрес электронной почты.",
+    },
   })
-  @ApiResponse({ status: 401, description: "Неверный email или пароль" })
+  @ApiResponse({
+    status: 401,
+    description: "Неверный email или пароль",
+    example: { error: "Неверный email или пароль" },
+  })
   @ApiResponse({ status: 500, description: "Внутренняя ошибка сервера" })
   login(@Body() body: LoginDto) {
     return this.service.login(body);
