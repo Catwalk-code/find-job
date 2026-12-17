@@ -47,7 +47,13 @@ export class UserController {
     status: 201,
     description: "Профиль соискателя создан или возвращён существующий",
   })
-  @ApiResponse({ status: 400, description: "Некорректные данные профиля" })
+  @ApiResponse({
+    status: 400,
+    description: "Некорректные данные профиля",
+    example: {
+      error: "Поле имя должно содержать не более 128 символов.",
+    },
+  })
   @ApiResponse({
     status: 401,
     description: "Отсутствует или недействителен токен авторизации",
@@ -90,7 +96,13 @@ export class UserController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles("admin")
   @ApiResponse({ status: 201, description: "Пользователь создан" })
-  @ApiResponse({ status: 400, description: "Некорректные данные пользователя" })
+  @ApiResponse({
+    status: 400,
+    description: "Некорректные данные пользователя",
+    example: {
+      error: "Поле email должно содержать корректный адрес электронной почты.",
+    },
+  })
   @ApiResponse({
     status: 401,
     description: "Отсутствует или недействителен токен авторизации",
@@ -137,7 +149,13 @@ export class UserController {
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
   @ApiResponse({ status: 200, description: "Профиль пользователя обновлён" })
-  @ApiResponse({ status: 400, description: "Некорректные данные пользователя" })
+  @ApiResponse({
+    status: 400,
+    description: "Некорректные данные пользователя",
+    example: {
+      error: "Поле email должно содержать корректный адрес электронной почты.",
+    },
+  })
   @ApiResponse({
     status: 401,
     description: "Отсутствует или недействителен токен авторизации",

@@ -1,15 +1,139 @@
 import { ApiResponse as NestApiResponse } from "@nestjs/swagger";
 import type { ApiResponseOptions } from "@nestjs/swagger";
 
-const errorExamples: Record<number, unknown> = {
-  400: { error: "Некорректные данные запроса" },
-  401: { error: "Требуется авторизация" },
-  403: { error: "Недостаточно прав для этого действия" },
-  404: { error: "Ресурс не найден" },
-  409: { error: "Конфликт данных" },
-  500: { error: "Внутренняя ошибка сервера" },
-  503: { error: "Проверка базы данных не прошла" },
-};
+function errorExample(status: number, description: string) {
+  const text = description.toLowerCase();
+
+  if (status === 400) {
+    if (text.includes("email")) {
+      return {
+        error:
+          "Поле email должно содержать корректный адрес электронной почты.",
+      };
+    }
+    if (text.includes("статус")) return { error: "Недопустимый статус" };
+    if (text.includes("профиля")) {
+      return {
+        error: "Поле имя должно содержать не более 128 символов.",
+      };
+    }
+    if (text.includes("профиль компании")) {
+      return { error: "Профиль компании не найден" };
+    }
+    if (text.includes("оценк")) {
+      return { error: "Значение поля оценка должно быть не меньше 1." };
+    }
+    if (text.includes("комментар")) {
+      return { error: "Поле комментарий не должно быть пустым." };
+    }
+    if (text.includes("обязатель")) {
+      return { error: "Заполните обязательные поля" };
+    }
+    if (text.includes("приглаш")) return { error: "Укажите резюме" };
+    if (text.includes("отклик")) return { error: "Укажите вакансию" };
+    if (text.includes("компани")) {
+      return { error: "Поле название не должно быть пустым." };
+    }
+    if (text.includes("ваканси")) {
+      return { error: "Поле название не должно быть пустым." };
+    }
+    if (text.includes("резюме")) {
+      return text.includes("обязатель")
+        ? { error: "Заполните обязательные поля" }
+        : { error: "Поле название должно быть строкой." };
+    }
+    return { error: "Некорректные данные" };
+  }
+
+  if (status === 401) {
+    return {
+      error: text.includes("неверный email")
+        ? "Неверный email или пароль"
+        : "Требуется авторизация",
+    };
+  }
+
+  if (status === 403) {
+    if (text.includes("компани") && text.includes("измен")) {
+      return { error: "Можно изменять только свою компанию" };
+    }
+    if (text.includes("ваканси") && text.includes("измен")) {
+      return { error: "Можно изменять только свои вакансии" };
+    }
+    if (text.includes("ваканси") && text.includes("удал")) {
+      return { error: "Можно удалять только свои вакансии" };
+    }
+    if (text.includes("резюме") && text.includes("измен")) {
+      return { error: "Можно изменять только свои резюме" };
+    }
+    if (text.includes("резюме") && text.includes("удал")) {
+      return { error: "Можно удалять только свои резюме" };
+    }
+    if (text.includes("отзыв") && text.includes("измен")) {
+      return { error: "Можно изменять только свои отзывы" };
+    }
+    if (text.includes("отзыв") && text.includes("удал")) {
+      return { error: "Можно удалять только свои отзывы" };
+    }
+    if (text.includes("профил") && text.includes("измен")) {
+      return { error: "Можно изменять только свой профиль" };
+    }
+    if (text.includes("резюме") && text.includes("просмотр")) {
+      return { error: "Доступ запрещён" };
+    }
+    if (text.includes("отклик") && text.includes("измен")) {
+      return {
+        error: "Можно управлять только откликами на свои вакансии",
+      };
+    }
+    if (text.includes("приглаш")) {
+      return { error: "Приглашать могут только компании" };
+    }
+    return { error: "Недостаточно прав для этого действия" };
+  }
+
+  if (status === 404) {
+    if (text.includes("отзыв")) return { error: "Отзыв не найден" };
+    if (text.includes("отклик")) return { error: "Отклик не найден" };
+    if (text.includes("соискател")) {
+      return { error: "Профиль соискателя не найден" };
+    }
+    if (text.includes("резюме")) return { error: "Резюме не найдено" };
+    if (text.includes("ваканси")) {
+      return {
+        error: text.includes("недоступ")
+          ? "Вакансия недоступна"
+          : "Вакансия не найдена",
+      };
+    }
+    if (text.includes("компани")) {
+      return {
+        error: text.includes("профил")
+          ? "Профиль компании не найден"
+          : "Компания не найдена",
+      };
+    }
+    return { error: "Пользователь не найден" };
+  }
+
+  if (status === 409) {
+    if (text.includes("отзыв")) {
+      return { error: "Вы уже оставляли отзыв об этой компании" };
+    }
+    if (text.includes("приглаш")) {
+      return { error: "Вы уже приглашали этого кандидата" };
+    }
+    if (text.includes("отклик")) {
+      return { error: "Вы уже откликались на эту вакансию" };
+    }
+    return { error: "Email уже занят" };
+  }
+
+  if (status === 503) {
+    return { error: "Проверка базы данных не прошла" };
+  }
+  return { error: "Внутренняя ошибка сервера" };
+}
 
 function successExample(status: number, description: string) {
   const text = description.toLowerCase();
@@ -121,7 +245,7 @@ export function ApiResponse(options: ApiResponseOptions): MethodDecorator {
   const status = typeof options.status === "number" ? options.status : 200;
   const example =
     status >= 400
-      ? (errorExamples[status] ?? { error: "Ошибка запроса" })
+      ? errorExample(status, options.description ?? "")
       : successExample(status, options.description ?? "");
 
   if (status >= 400) {

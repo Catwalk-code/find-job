@@ -3,6 +3,8 @@ import { Test } from "@nestjs/testing";
 import { ApiBody, DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { describe, expect, it } from "vitest";
 import { ApiResponse } from "./api-response.decorator";
+import { AuthController } from "../auth/auth.controller";
+import { AuthService } from "../auth/auth.service";
 import { CreateVacancyDto } from "../vacancy/dto/create-vacancy.dto";
 import { UpdateVacancyDto } from "../vacancy/dto/update-vacancy.dto";
 
@@ -17,6 +19,12 @@ class ExampleController {
   @Post()
   @ApiResponse({ status: 400, description: "Некорректные данные" })
   create() {
+    return { id: 1 };
+  }
+
+  @Get("company")
+  @ApiResponse({ status: 404, description: "Компания не найдена" })
+  getCompany() {
     return { id: 1 };
   }
 }
@@ -39,7 +47,8 @@ class VacancySchemaController {
 describe("ApiResponse", () => {
   it("adds example response bodies to the generated Swagger document", async () => {
     const moduleRef = await Test.createTestingModule({
-      controllers: [ExampleController, VacancySchemaController],
+      controllers: [ExampleController, VacancySchemaController, AuthController],
+      providers: [{ provide: AuthService, useValue: {} }],
     }).compile();
     const app = moduleRef.createNestApplication();
     const document = SwaggerModule.createDocument(
@@ -69,7 +78,7 @@ describe("ApiResponse", () => {
     expect(document.paths["/examples"]?.post?.responses["400"]).toMatchObject({
       content: {
         "application/json": {
-          example: { error: "Некорректные данные запроса" },
+          example: { error: "Некорректные данные" },
           schema: {
             type: "object",
             properties: {
@@ -77,6 +86,45 @@ describe("ApiResponse", () => {
             },
             required: ["error"],
           },
+        },
+      },
+    });
+    expect(document.paths["/auth/login"]?.post?.responses["401"]).toMatchObject(
+      {
+        content: {
+          "application/json": {
+            example: { error: "Неверный email или пароль" },
+          },
+        },
+      },
+    );
+    expect(
+      document.paths["/auth/register"]?.post?.responses["400"],
+    ).toMatchObject({
+      content: {
+        "application/json": {
+          example: {
+            error:
+              "Поле email должно содержать корректный адрес электронной почты.",
+          },
+        },
+      },
+    });
+    expect(
+      document.paths["/auth/register"]?.post?.responses["409"],
+    ).toMatchObject({
+      content: {
+        "application/json": {
+          example: { error: "Email уже занят" },
+        },
+      },
+    });
+    expect(
+      document.paths["/examples/company"]?.get?.responses["404"],
+    ).toMatchObject({
+      content: {
+        "application/json": {
+          example: { error: "Компания не найдена" },
         },
       },
     });
