@@ -60,7 +60,7 @@ export function CompanyDashboard({
                 type="number"
                 min="0"
                 placeholder="Зарплата от"
-                value={vacancyForm.salary}
+                value={vacancyForm.salaryFrom}
                 onChange={(e) => {
                   const value = e.target.value.trim();
 
@@ -68,7 +68,10 @@ export function CompanyDashboard({
                     value === "" ||
                     (Number(value) >= 0 && !isNaN(Number(value)))
                   ) {
-                    setVacancyForm((prev) => ({ ...prev, salary: value }));
+                    setVacancyForm((prev) => ({
+                      ...prev,
+                      salaryFrom: value,
+                    }));
                   }
                 }}
                 onWheel={(e) => e.target.blur()}

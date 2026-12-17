@@ -1,7 +1,7 @@
 import CurrencySymbol from "../CurrencySymbol/CurrencySymbol";
 
 function VacancySalary({ vacancy }) {
-  const salaryFrom = Number(vacancy.salaryFrom ?? vacancy.salary) || 0;
+  const salaryFrom = Number(vacancy.salaryFrom) || 0;
   const salaryTo = Number(vacancy.salaryTo) || 0;
   const salary =
     salaryFrom > 0

@@ -27,21 +27,24 @@ export class CreateVacancyDto {
   @IsNotEmpty()
   location!: string;
 
-  @ApiPropertyOptional({ minimum: 0 })
-  @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
-  @Min(0)
-  salary?: number;
-
-  @ApiPropertyOptional({ minimum: 0 })
+  @ApiPropertyOptional({
+    minimum: 0,
+    description:
+      "Нижняя граница зарплаты. Если salaryTo не задана, указывает точную зарплату.",
+    example: 100000,
+  })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
   @Min(0)
   salaryFrom?: number;
 
-  @ApiPropertyOptional({ minimum: 0 })
+  @ApiPropertyOptional({
+    minimum: 0,
+    description:
+      "Верхняя граница зарплатного диапазона. Для точной зарплаты не передавайте это поле.",
+    example: 150000,
+  })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
