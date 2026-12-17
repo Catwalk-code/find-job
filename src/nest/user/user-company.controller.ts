@@ -1,5 +1,6 @@
 import { Controller, Get } from "@nestjs/common";
-import { ApiResponse, ApiTags } from "@nestjs/swagger";
+import { ApiTags } from "@nestjs/swagger";
+import { ApiResponse } from "../common/api-response.decorator";
 import { UserService } from "./user.service";
 
 @ApiTags("user")
