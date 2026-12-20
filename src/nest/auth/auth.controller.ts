@@ -21,6 +21,7 @@ export class AuthController {
     description: "Некорректные данные регистрации",
     example: {
       error: "Поле email должно содержать корректный адрес электронной почты.",
+      field: ["email"],
     },
   })
   @ApiResponse({
@@ -45,12 +46,13 @@ export class AuthController {
     description: "Некорректный формат email или пароля",
     example: {
       error: "Поле email должно содержать корректный адрес электронной почты.",
+      field: ["email"],
     },
   })
   @ApiResponse({
     status: 401,
     description: "Неверный email или пароль",
-    example: { error: "Неверный email или пароль" },
+    example: { error: "Неверный email или пароль", field: null },
   })
   @ApiResponse({ status: 500, description: "Внутренняя ошибка сервера" })
   login(@Body() body: LoginDto) {

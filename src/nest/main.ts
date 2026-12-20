@@ -4,6 +4,7 @@ import { NestFactory } from "@nestjs/core";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { ValidationPipe } from "@nestjs/common";
 import { AppModule } from "./app.module";
+import { groupStatusCodeResponses } from "./common/group-status-code-responses";
 import { validationExceptionFactory } from "./common/validation-exception.factory";
 
 async function bootstrap() {
@@ -28,7 +29,9 @@ async function bootstrap() {
     .setVersion("1.0")
     .addBearerAuth()
     .build();
-  const document = SwaggerModule.createDocument(app, config);
+  const document = groupStatusCodeResponses(
+    SwaggerModule.createDocument(app, config),
+  );
   SwaggerModule.setup("swagger", app, document);
 
   await app.listen(process.env.API_PORT || 4000);

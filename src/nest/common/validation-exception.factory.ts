@@ -102,9 +102,24 @@ function validationMessages(errors: ValidationError[]): string[] {
   });
 }
 
+function validationFields(
+  errors: ValidationError[],
+  parentPath = "",
+): string[] {
+  return errors.flatMap((error) => {
+    const path = parentPath
+      ? `${parentPath}.${error.property}`
+      : error.property;
+    const ownField = Object.keys(error.constraints ?? {}).length ? [path] : [];
+    return [...ownField, ...validationFields(error.children ?? [], path)];
+  });
+}
+
 export function validationExceptionFactory(errors: ValidationError[]) {
   const messages = validationMessages(errors);
-  return new BadRequestException(
-    messages.length ? messages : ["Некорректные данные запроса."],
-  );
+  const fields = [...new Set(validationFields(errors))];
+  return new BadRequestException({
+    message: messages.length ? messages : ["Некорректные данные запроса."],
+    field: fields,
+  });
 }

@@ -9,38 +9,55 @@ function errorExample(status: number, description: string) {
       return {
         error:
           "Поле email должно содержать корректный адрес электронной почты.",
+        field: ["email"],
       };
     }
-    if (text.includes("статус")) return { error: "Недопустимый статус" };
+    if (text.includes("статус")) {
+      return { error: "Недопустимый статус", field: ["status"] };
+    }
     if (text.includes("профиля")) {
       return {
         error: "Поле имя должно содержать не более 128 символов.",
+        field: ["firstName"],
       };
     }
     if (text.includes("профиль компании")) {
       return { error: "Профиль компании не найден" };
     }
     if (text.includes("оценк")) {
-      return { error: "Значение поля оценка должно быть не меньше 1." };
+      return {
+        error: "Значение поля оценка должно быть не меньше 1.",
+        field: ["rating"],
+      };
     }
     if (text.includes("комментар")) {
-      return { error: "Поле комментарий не должно быть пустым." };
+      return {
+        error: "Поле комментарий не должно быть пустым.",
+        field: ["comment"],
+      };
     }
     if (text.includes("обязатель")) {
       return { error: "Заполните обязательные поля" };
     }
-    if (text.includes("приглаш")) return { error: "Укажите резюме" };
-    if (text.includes("отклик")) return { error: "Укажите вакансию" };
+    if (text.includes("приглаш")) {
+      return { error: "Укажите резюме", field: ["resumeId"] };
+    }
+    if (text.includes("отклик")) {
+      return { error: "Укажите вакансию", field: ["vacancyId"] };
+    }
     if (text.includes("компани")) {
-      return { error: "Поле название не должно быть пустым." };
+      return { error: "Поле название не должно быть пустым.", field: ["name"] };
     }
     if (text.includes("ваканси")) {
-      return { error: "Поле название не должно быть пустым." };
+      return {
+        error: "Поле название не должно быть пустым.",
+        field: ["title"],
+      };
     }
     if (text.includes("резюме")) {
       return text.includes("обязатель")
         ? { error: "Заполните обязательные поля" }
-        : { error: "Поле название должно быть строкой." };
+        : { error: "Поле название должно быть строкой.", field: ["title"] };
     }
     return { error: "Некорректные данные" };
   }
@@ -250,16 +267,28 @@ export function ApiResponse(options: ApiResponseOptions): MethodDecorator {
 
   if (status >= 400) {
     const explicitExample = "example" in options ? options.example : undefined;
+    const responseExample = explicitExample ?? example;
     return NestApiResponse({
       ...options,
       schema: {
         type: "object",
         properties: {
           error: { type: "string", description: "Сообщение об ошибке" },
+          field: {
+            type: "array",
+            nullable: true,
+            description: "Некорректно заполненные поля запроса",
+            items: { type: "string" },
+          },
         },
-        required: ["error"],
+        required: ["error", "field"],
       },
-      example: explicitExample ?? example,
+      example:
+        typeof responseExample === "object" &&
+        responseExample !== null &&
+        !Array.isArray(responseExample)
+          ? { field: null, ...responseExample }
+          : responseExample,
     });
   }
 

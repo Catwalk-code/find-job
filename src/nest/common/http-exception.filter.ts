@@ -16,6 +16,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
     const request = ctx.getRequest();
     let status = 500;
     let message = "Внутренняя ошибка сервера";
+    let field: string[] | null = null;
 
     if (exception instanceof HttpException) {
       status = exception.getStatus();
@@ -24,6 +25,15 @@ export class HttpExceptionFilter implements ExceptionFilter {
         typeof body === "string"
           ? body
           : (body as any).message || (body as any).error || message;
+      if (
+        typeof body === "object" &&
+        body !== null &&
+        "field" in body &&
+        Array.isArray(body.field) &&
+        body.field.every((value) => typeof value === "string")
+      ) {
+        field = body.field;
+      }
     }
 
     void this.mongoLogger.write({
@@ -35,8 +45,9 @@ export class HttpExceptionFilter implements ExceptionFilter {
       timestamp: new Date(),
     });
 
-    response
-      .status(status)
-      .json({ error: Array.isArray(message) ? message.join(", ") : message });
+    response.status(status).json({
+      error: Array.isArray(message) ? message.join(", ") : message,
+      field,
+    });
   }
 }

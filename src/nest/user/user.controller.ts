@@ -52,6 +52,7 @@ export class UserController {
     description: "Некорректные данные профиля",
     example: {
       error: "Поле имя должно содержать не более 128 символов.",
+      field: ["firstName"],
     },
   })
   @ApiResponse({
@@ -101,6 +102,7 @@ export class UserController {
     description: "Некорректные данные пользователя",
     example: {
       error: "Поле email должно содержать корректный адрес электронной почты.",
+      field: ["email"],
     },
   })
   @ApiResponse({
@@ -154,6 +156,7 @@ export class UserController {
     description: "Некорректные данные пользователя",
     example: {
       error: "Поле email должно содержать корректный адрес электронной почты.",
+      field: ["email"],
     },
   })
   @ApiResponse({

@@ -20,6 +20,7 @@ export class HealthController {
     } catch (error: any) {
       throw new ServiceUnavailableException({
         error: "Проверка базы данных не прошла",
+        field: null,
         database: String(error.message || error),
       });
     }
